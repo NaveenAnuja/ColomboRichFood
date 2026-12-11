@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signature Menu | The Colombo Rich Food</title>
+  <meta name="description" content="Explore the 44-dish photo menu at The Colombo Rich Food — Colombo Crab Curry, Kalu Pol, Lamprais, Kottu Roti, Hoppers, Watalappan, and Ceylon Beverages." />
+  <meta name="theme-color" content="#080808" />
+
+  <link id="dynamic-favicon" rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Sticky Glassmorphic Navbar -->
+  <header id="site-header" class="site-header is-scrolled">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="The Colombo Rich Food Home">
+        <span class="brand__crest-wrap">
+          <svg class="brand__orbit" viewBox="0 0 60 60" aria-hidden="true">
+            <circle cx="30" cy="30" r="28" fill="none" stroke="rgba(212,175,55,0.22)" stroke-width="0.9" />
+            <circle cx="30" cy="30" r="28" fill="none" stroke="#D4AF37" stroke-width="1.3" stroke-dasharray="28 150" stroke-linecap="round" />
+          </svg>
+          <img src="assets/favicon.png" alt="The Colombo Rich Food Emblem" class="brand__img" />
+        </span>
+        <div class="brand__text">
+          <span class="brand__title">The Colombo</span>
+          <span class="brand__sub">Rich Food &bull; Ceylon Cuisine</span>
+        </div>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="heritage.html" class="nav-link">Heritage</a></li>
+          <li><a href="menu.html" class="nav-link is-active" aria-current="page">Signature Menu</a></li>
+          <li><a href="experience.html" class="nav-link">Experience</a></li>
+          <li><a href="visit.html" class="nav-link">Visit Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="visit.html" class="btn btn-gold-outline btn-sm">
+          <span>Visit Us</span>
+        </a>
+
+        <button
+          type="button"
+          id="nav-toggle"
+          class="nav-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span class="nav-toggle__line"></span>
+          <span class="nav-toggle__line"></span>
+          <span class="nav-toggle__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer__inner">
+      <div class="mobile-drawer__crest">
+        <img src="assets/favicon.png" alt="" class="mobile-drawer__emblem" />
+      </div>
+      <nav aria-label="Mobile Navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+          <li><a href="heritage.html" class="mobile-nav-link">Heritage</a></li>
+          <li><a href="menu.html" class="mobile-nav-link is-active">Signature Menu</a></li>
+          <li><a href="experience.html" class="mobile-nav-link">Experience</a></li>
+          <li><a href="visit.html" class="mobile-nav-link">Visit Us</a></li>
+        </ul>
+      </nav>
+      <div class="mobile-drawer__cta">
+        <a href="visit.html" class="btn btn-gold"><span>Visit Us</span></a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Page Banner -->
+    <section class="page-hero">
+      <div class="container page-hero__inner">
+        <span class="eyebrow reveal">Chapter II &bull; Curated Tasting &amp; &Agrave; La Carte</span>
+        <h1 class="page-hero__title reveal">The Signature Menu</h1>
+        <p class="page-hero__subtitle reveal">
+          44 authentic Sri Lankan preparations with real culinary photography. Click any dish to inspect full presentation.
+        </p>
+      </div>
+    </section>
+
+    <!-- Full Interactive Menu -->
+    <section id="menu" class="section menu-section">
+      <div class="container">
+        <div class="menu-controls reveal">
+          <div class="menu-search-wrap">
+            <svg class="menu-search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.5" />
+              <path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <input
+              type="search"
+              id="menu-search"
+              class="menu-search"
+              placeholder="Search dishes (e.g. Crab, Kottu, Hopper, Watalappan, Mojito)..."
+              aria-label="Search signature menu dishes"
+            />
+            <span id="menu-count-badge" class="menu-count-badge" aria-live="polite"></span>
+          </div>
+
+          <div class="menu-filters" role="tablist" aria-label="Menu Categories">
+            <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all">
+              All Dishes (44)
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="rice-curry">
+              Rice &amp; Curry
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="kottu-hoppers">
+              Kottu &amp; Hoppers
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="seafood">
+              Seafood Specials
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="starters-soups">
+              Starters &amp; Soups
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="beverages-desserts">
+              Ceylon Beverages &amp; Desserts
+            </button>
+          </div>
+        </div>
+
+        <div id="menu-grid" class="menu-grid" aria-live="polite"></div>
+
+        <div id="menu-empty" class="menu-empty" hidden>
+          <p>No dishes match your search. Try clearing the filter or searching for &ldquo;Crab&rdquo;, &ldquo;Kottu&rdquo;, or &ldquo;Watalappan&rdquo;.</p>
+          <button type="button" id="reset-menu-btn" class="btn btn-gold-outline btn-sm">
+            <span>Reset Filters</span>
+          </button>
+        </div>
+
+        <div class="menu-footnote reveal">
+          <p>Prices are in Pakistani Rupees (PKR) &bull; 100% Halal Certified &bull; Spice intensity tailored from Mild to Fiery Ceylon upon request.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-col--brand">
+          <a href="index.html" class="footer-brand">
+            <img src="assets/logo.png" alt="The Colombo Rich Food Emblem" class="footer-brand__logo" />
+          </a>
+          <p class="footer-brand__tagline">
+            Authentic Sri Lankan culinary heritage, single-origin Ceylon spices, and warm island hospitality in the heart of Pakistan.
+          </p>
+          <div class="social-links" aria-label="Social Media Links">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.5" /><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></svg>
+            </a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M14 8H16.5V4H14C11.2 4 9.5 5.8 9.5 8.5V11H7V15H9.5V21H13.5V15H16L16.5 11H13.5V8.8C13.5 8.3 13.7 8 14 8Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" /></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Navigation &amp; Hours</h3>
+          <ul class="footer-list">
+            <li>
+              <span class="footer-label">Tuesday &ndash; Sunday</span>
+              <span class="footer-val">12:30 PM &ndash; 11:30 PM</span>
+            </li>
+            <li>
+              <span class="footer-label">Friday Break</span>
+              <span class="footer-val">1:15 PM &ndash; 2:30 PM</span>
+            </li>
+            <li>
+              <span class="footer-label">Explore</span>
+              <span class="footer-val"><a href="heritage.html">Heritage</a> &bull; <a href="experience.html">Experience</a></span>
+            </li>
+          </ul>
+          <div class="footer-contact">
+            <p><a href="tel:+923001234567">+92 300 123 4567</a></p>
+            <p><a href="mailto:concierge@thecolomborichfood.pk">concierge@thecolomborichfood.pk</a></p>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Visit Us in Pakistan</h3>
+          <p class="footer-address">
+            Clifton / DHA Phase 6, Bukhari Commercial<br />
+            Karachi, Pakistan
+          </p>
+          <a href="visit.html" class="btn btn-gold-outline btn-sm">
+            <span>View Location &amp; Map</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="year-now">2026</span> The Colombo Rich Food. All Rights Reserved.</p>
+        <p class="footer-bottom__right">100% Halal Certified &bull; Authentic Sri Lankan Cuisine</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="floating-dock">
+    <button type="button" id="scroll-top-btn" class="scroll-top-btn" aria-label="Back to top" hidden>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 19V5M12 5L6 11M12 5L18 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Dish Photo Lightbox Modal -->
+  <div id="dish-lightbox" class="modal lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-hidden="true">
+    <div class="modal__backdrop js-close-lightbox"></div>
+    <div class="modal__dialog lightbox__dialog" role="document">
+      <button type="button" class="modal__close js-close-lightbox" aria-label="Close dish preview">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </button>
+      <div class="lightbox__grid">
+        <div class="lightbox__media">
+          <img id="lightbox-img" src="" alt="" class="lightbox__img" />
+        </div>
+        <div class="lightbox__body">
+          <span id="lightbox-cat" class="eyebrow"></span>
+          <h2 id="lightbox-title" class="lightbox__title"></h2>
+          <p id="lightbox-price" class="lightbox__price"></p>
+          <p id="lightbox-desc" class="lightbox__desc"></p>
+          <div id="lightbox-spice" class="lightbox__spice"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
