@@ -1,1004 +1,800 @@
 /**
- * The Colombo Rich Food — Multi-Page Interactive Experience (Vanilla ES6+)
- * - Animated gold-crest canvas favicon
- * - Minimalist preloader on first visit (Home)
- * - Sticky glassmorphic navbar, mobile drawer & scroll-to-top
- * - IntersectionObserver staggered scroll reveals
- * - 44-dish deduplicated photo menu with live search, category filter & lightbox
+ * The Colombo Rich Food — site interactions (vanilla JS, no dependencies)
+ *
+ *  - Preloader (home, first visit per session)
+ *  - Header: transparent over hero, solid on scroll, hides on scroll-down
+ *  - Full-screen mobile drawer with focus trap & scroll lock
+ *  - Scroll reveals, staggered groups, parallax, counters
+ *  - Signature dish slider (drag / buttons / progress)
+ *  - Full menu: category chips, search, deep-links (?cat=)
+ *  - Lightbox for dishes & gallery photos (keyboard + swipe)
+ *  - Live "Open now" status in Asia/Karachi time
  */
-
 (() => {
   'use strict';
 
-  const CATEGORY_LABELS = {
+  const $ = (sel, ctx = document) => ctx.querySelector(sel);
+  const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* =======================================================================
+     MENU DATA
+  ======================================================================= */
+  const CATEGORIES = {
     'rice-curry': 'Rice & Curry',
-    'kottu-hoppers': 'Kottu & Hoppers',
-    seafood: 'Seafood Specials',
-    'starters-soups': 'Starters & Soups',
-    'beverages-desserts': 'Ceylon Beverages & Desserts',
+    'kottu-hoppers': 'Kottu, Hoppers & Roti',
+    seafood: 'Seafood',
+    'starters-soups': 'Short Eats & Soups',
+    'beverages-desserts': 'Desserts & Drinks',
   };
 
-  /**
-   * 44 unique dishes — zero duplicate images across the entire menu.
-   */
-  const MENU_ITEMS = [
-    {
-      id: 'colombo-crab-curry',
-      name: 'Colombo Crab Curry',
-      category: 'seafood',
-      price: 4950,
-      spice: 3,
-      spiceLabel: 'Fiery Ceylon',
-      tag: 'House Crown',
-      featured: true,
-      img: 'assets/hero-feast.png',
-      desc: 'Fresh mud crab simmered in roasted curry leaves, fenugreek, drumstick-infused coconut gravy, and crushed black pepper. Served with roast paan or samba rice.',
-    },
-    {
-      id: 'kalu-pol-curry',
-      name: 'Black Pork-Free Beef/Mutton Curry (Kalu Pol)',
-      category: 'rice-curry',
-      price: 3450,
-      spice: 2,
-      spiceLabel: 'Warm & Spiced',
-      tag: '100% Halal',
-      featured: true,
-      img: 'assets/dishes/kalu-pol-curry.jpg',
-      desc: 'Slow-braised prime Halal beef or tender mutton coated in deeply toasted grated coconut, dark roasted Ceylon spices, tamarind, and goraka reduction.',
-    },
-    {
-      id: 'sri-lankan-lamprais',
-      name: 'Sri Lankan Lamprais',
-      category: 'rice-curry',
-      price: 3250,
-      spice: 2,
-      spiceLabel: 'Balanced Heat',
-      tag: 'Royal Parcel',
-      featured: true,
-      img: 'assets/plating-lamprais.png',
-      desc: 'Dutch-Burgher heirloom feast baked in scorched banana leaf: ghee-infused stock rice, spiced mutton curry, brinjal moju, ash plantain, seeni sambol, and golden egg.',
-    },
-    {
-      id: 'chicken-kottu-roti',
-      name: 'Chicken Kottu Roti',
-      category: 'kottu-hoppers',
-      price: 2450,
-      spice: 2,
-      spiceLabel: 'Warm & Spiced',
-      tag: 'Street Icon',
-      featured: true,
-      img: 'assets/dishes/chicken-kottu.jpg',
-      desc: 'Flaky hand-stretched godamba roti chopped on a searing iron griddle with roasted chicken curry, farm egg, leeks, and aromatic Ceylon gravy.',
-    },
-    {
-      id: 'egg-milk-hoppers',
-      name: 'Egg & Milk Hoppers with Lunu Miris',
-      category: 'kottu-hoppers',
-      price: 1950,
-      spice: 2,
-      spiceLabel: 'Sambol Side',
-      tag: 'Artisan Appam',
-      featured: true,
-      img: 'assets/dishes/hoppers-bowl.jpg',
-      desc: 'Lacy, crisp-edged fermented rice-and-coconut hopper bowls paired with spiced stir-fry, stone-ground chili onion lunu miris, and rich sambol.',
-    },
-    {
-      id: 'watalappan',
-      name: 'Watalappan',
-      category: 'beverages-desserts',
-      price: 1350,
-      spice: 0,
-      spiceLabel: 'Sweet & Spiced',
-      tag: 'Royal Finale',
-      featured: true,
-      img: 'assets/dishes/watalappan.jpg',
-      desc: 'Silky steamed coconut custard sweetened with dark Sri Lankan kithul palm jaggery, scented with green cardamom and nutmeg, finished with toasted cashews.',
-    },
-    {
-      id: 'ceylon-ginger-tea',
-      name: 'Ceylon Ginger Tea (Inguru Kahata)',
-      category: 'beverages-desserts',
-      price: 750,
-      spice: 0,
-      spiceLabel: 'Soothing Brew',
-      tag: 'Highland Leaf',
-      featured: false,
-      img: 'assets/dishes/ceylon-ginger-tea.jpg',
-      desc: 'Single-estate Nuwara Eliya highland black tea steeped with freshly crushed ginger root, raw kithul treacle, and a whisper of Ceylon cardamom.',
-    },
-    {
-      id: 'yellow-rice-platter',
-      name: 'Colombo Yellow Rice & Chicken Platter',
-      category: 'rice-curry',
-      price: 1500,
-      spice: 2,
-      spiceLabel: 'Balanced Heat',
-      tag: 'Chef Special',
-      featured: false,
-      img: 'assets/dishes/yellow-rice-platter.jpg',
-      desc: 'Fragrant turmeric & pandan rice served on banana leaf with roasted spiced chicken, golden boiled egg, fish cutlet, and caramelized seeni sambol.',
-    },
-    {
-      id: 'devilled-prawns',
-      name: 'Devilled Ceylon Prawns',
-      category: 'seafood',
-      price: 3850,
-      spice: 3,
-      spiceLabel: 'Fiery Ceylon',
-      tag: 'Signature Wok',
-      featured: false,
-      img: 'assets/dishes/devilled-prawns.jpg',
-      desc: 'Jumbo prawns flash-seared in a sweet-fiery chili glaze with caramelized red onions, capsicum, tomatoes, and crispy curry leaves.',
-    },
-    {
-      id: 'string-hoppers-chicken',
-      name: 'String Hoppers (Idiyappam) & Chicken Curry',
-      category: 'kottu-hoppers',
-      price: 1850,
-      spice: 2,
-      spiceLabel: 'Warm & Spiced',
-      tag: 'Heritage',
-      featured: false,
-      img: 'assets/dishes/string-hoppers.jpg',
-      desc: 'Delicate red & white steamed rice-vermicelli nests paired with slow-simmered chicken curry, creamy kiri hodi, and fiery pol sambol.',
-    },
-    {
-      id: 'pittu-kiri-hodi',
-      name: 'Red & White Pittu with Kiri Hodi',
-      category: 'kottu-hoppers',
-      price: 550,
-      spice: 1,
-      spiceLabel: 'Gentle Warmth',
-      tag: 'Traditional',
-      featured: false,
-      img: 'assets/dishes/pittu-kiri-hodi.jpg',
-      desc: 'Bamboo-steamed red rice & coconut flour cylinders served with velvety turmeric coconut milk gravy and stone-ground lunu miris.',
-    },
-    {
-      id: 'ginger-passion-cooler',
-      name: 'Ginger Passion Cooler',
-      category: 'beverages-desserts',
-      price: 750,
-      spice: 0,
-      spiceLabel: 'Chilled Elixir',
-      tag: 'House Craft',
-      featured: false,
-      img: 'assets/dishes/ginger-passion.jpg',
-      desc: 'Freshly pressed ginger root shaken with tart passionfruit nectar, bruised mint leaves, and sparkling crushed ice.',
-    },
-    {
-      id: 'ceylon-breakfast-platter',
-      name: 'Royal Sri Lankan Hoppers Spread',
-      category: 'kottu-hoppers',
-      price: 2650,
-      spice: 2,
-      spiceLabel: 'Balanced Heat',
-      tag: 'Sharing Platter',
-      featured: false,
-      img: 'assets/dishes/ceylon-breakfast-platter.jpg',
-      desc: 'An abundant spread of crispy plain & egg hoppers, string hoppers, spiced chicken curry, dhal, kiri hodi, and traditional sambols.',
-    },
-    {
-      id: 'seafood-kottu',
-      name: 'Seafood Prawn Kottu Roti',
-      category: 'kottu-hoppers',
-      price: 2950,
-      spice: 3,
-      spiceLabel: 'Fiery Ceylon',
-      tag: 'Coastal Griddle',
-      featured: false,
-      img: 'assets/dishes/seafood-kottu.jpg',
-      desc: 'Chopped godamba roti wok-tossed with succulent Gulf prawns, squid, farm egg, curry leaves, and roasted Ceylon chili paste.',
-    },
-    {
-      id: 'godamba-roti-curry',
-      name: 'Godamba Roti & Heritage Curries',
-      category: 'kottu-hoppers',
-      price: 1450,
-      spice: 2,
-      spiceLabel: 'Warm & Spiced',
-      tag: '',
-      featured: false,
-      img: 'assets/dishes/godamba-roti-curry.jpg',
-      desc: 'Flaky, golden pan-griddled Sri Lankan flatbread folded fresh and served with slow-simmered meat curry and tempered dhal.',
-    },
-    {
-      id: 'stuffed-beef-roti',
-      name: 'Stuffed Beef Godamba Roti',
-      category: 'kottu-hoppers',
-      price: 1250,
-      spice: 2,
-      spiceLabel: 'Warm & Spiced',
-      tag: 'Savory Fold',
-      featured: false,
-      img: 'assets/dishes/beef-roti.jpg',
-      desc: 'Crisp triangular flatbread parcels generously filled with pepper-spiced minced Halal beef, onions, and curry leaves, served with house dips.',
-    },
-    {
-      id: 'stuffed-veg-roti',
-      name: 'Stuffed Vegetable Roti',
-      category: 'kottu-hoppers',
-      price: 950,
-      spice: 1,
-      spiceLabel: 'Gentle Warmth',
-      tag: 'Vegetarian',
-      featured: false,
-      img: 'assets/dishes/veg-roti.jpg',
-      desc: 'Golden griddle-toasted godamba roti folded around curried potato, leeks, carrots, and toasted mustard seed masala.',
-    },
-    {
-      id: 'prawn-noodles',
-      name: 'Colombo Stir-Fried Prawn Noodles',
-      category: 'kottu-hoppers',
-      price: 2450,
-      spice: 2,
-      spiceLabel: 'Balanced Heat',
-      tag: '',
-      featured: false,
-      img: 'assets/dishes/prawn-noodles.jpg',
-      desc: 'Wok-charred Sri Lankan noodles tossed with plump prawns, julienned garden vegetables, soy-chili reduction, and fried shallots.',
-    },
-    {
-      id: 'chicken-noodles',
-      name: 'Sri Lankan Spiced Chicken Noodles',
-      category: 'kottu-hoppers',
-      price: 2150,
-      spice: 2,
-      spiceLabel: 'Balanced Heat',
-      tag: '',
-      featured: false,
-      img: 'assets/dishes/chicken-noodles.jpg',
-      desc: 'Aromatic wok-tossed noodles with tender spiced chicken strips, scrambled egg, leeks, carrots, and crushed black pepper.',
-    },
-    {
-      id: 'pepper-beef-bistek',
-      name: 'Pepper Beef Bistek',
-      category: 'rice-curry',
-      price: 2850,
-      spice: 3,
-      spiceLabel: 'Cracked Pepper',
-      tag: 'Chef Cut',
-      featured: false,
-      img: 'assets/dishes/pepper-beef-bistek.jpg',
-      desc: 'Tender Halal beef medallions seared with cracked Tellicherry & Ceylon black pepper, caramelized red onions, vinegar glaze, and steamed rice.',
-    },
-    {
-      id: 'beef-stew',
-      name: 'Ceylon Spiced Beef Stew',
-      category: 'rice-curry',
-      price: 2650,
-      spice: 1,
-      spiceLabel: 'Gentle Warmth',
-      tag: 'Slow Braised',
-      featured: false,
-      img: 'assets/dishes/beef-stew.jpg',
-      desc: 'Comforting heirloom beef stew simmered with Ceylon cinnamon, cloves, baby carrots, potatoes, and rich bone-broth gravy.',
-    },
-    {
-      id: 'ceylon-chicken-fry',
-      name: 'Colombo Red-Spiced Chicken Fry',
-      category: 'rice-curry',
-      price: 2150,
-      spice: 3,
-      spiceLabel: 'Fiery Ceylon',
-      tag: '',
-      featured: false,
-      img: 'assets/dishes/ceylon-chicken-fry.jpg',
-      desc: 'Crisp-glazed chicken morsels marinated in Kashmiri & Jaffna chili paste, garlic, ginger, and toasted curry leaves.',
-    },
-    {
-      id: 'assorted-veg-curry',
-      name: 'Assorted Veg Curry, Papad & Rice',
-      category: 'rice-curry',
-      price: 1850,
-      spice: 1,
-      spiceLabel: 'Gentle Warmth',
-      tag: 'Vegetarian Feast',
-      featured: false,
-      img: 'assets/dishes/assorted-veg-curry.jpg',
-      desc: 'A vibrant traditional rice & curry spread with tempered eggplant, parippu dhal, green beans, crispy papadam, and steamed rice.',
-    },
-    {
-      id: 'seafood-fried-rice',
-      name: 'Ceylon Prawn Fried Rice',
-      category: 'rice-curry',
-      price: 2550,
-      spice: 2,
-      spiceLabel: 'Balanced Heat',
-      tag: '',
-      featured: false,
-      img: 'assets/dishes/seafood-fried-rice.jpg',
-      desc: 'Long-grain basmati wok-fried with wild prawns, spring onions, bell peppers, and aromatic Ceylon spice oil.',
-    },
-    {
-      id: 'beef-fried-rice',
-      name: 'Spiced Beef Fried Rice',
-      category: 'rice-curry',
-      price: 2250,
-      spice: 2,
-      spiceLabel: 'Balanced Heat',
-      tag: '',
-      featured: false,
-      img: 'assets/dishes/beef-fried-rice.jpg',
-      desc: 'Savory wok-seared Halal beef tossed with fragrant rice, crisp cabbage, carrots, leeks, and roasted garlic.',
-    },
-    {
-      id: 'veg-fried-rice',
-      name: 'Garden Vegetable Fried Rice',
-      category: 'rice-curry',
-      price: 1650,
-      spice: 1,
-      spiceLabel: 'Gentle Warmth',
-      tag: 'Vegetarian',
-      featured: false,
-      img: 'assets/dishes/veg-fried-rice.jpg',
-      desc: 'Wok-tossed basmati rice with vibrant seasonal vegetables, sweet corn, purple cabbage, and light soy-ginger seasoning.',
-    },
-    {
-      id: 'prawn-stew',
-      name: 'Colombo Prawn Stew',
-      category: 'seafood',
-      price: 3650,
-      spice: 1,
-      spiceLabel: 'Gentle Warmth',
-      tag: '',
-      featured: false,
-      img: 'assets/dishes/prawn-stew.jpg',
-      desc: 'Plump tiger prawns poached gently in spiced coconut & pepper broth with sweet onions, carrots, and celery.',
-    },
-    {
-      id: 'fish-stew',
-      name: 'Sri Lankan Fish Stew',
-      category: 'seafood',
-      price: 3150,
-      spice: 1,
-      spiceLabel: 'Gentle Warmth',
-      tag: '',
-      featured: false,
-      img: 'assets/dishes/fish-stew.jpg',
-      desc: 'Flaky white sea fish braised with whole peppercorns, sweet peppers, leeks, and silky coconut herb reduction.',
-    },
-    {
-      id: 'garlic-curry-prawns',
-      name: 'Curry-Leaf Garlic Prawns & Green Sambol',
-      category: 'seafood',
-      price: 3750,
-      spice: 2,
-      spiceLabel: 'Warm & Spiced',
-      tag: 'Coastal Roast',
-      featured: false,
-      img: 'assets/dishes/garlic-curry-prawns.jpg',
-      desc: 'Pan-roasted king prawns blistered with crisp curry leaves, charred garlic, and zesty coriander-mint green sambol.',
-    },
-    {
-      id: 'garlic-prawns-platter',
-      name: 'Charred King Prawns & Herb Frites',
-      category: 'seafood',
-      price: 4100,
-      spice: 2,
-      spiceLabel: 'Warm & Spiced',
-      tag: 'Grill Plate',
-      featured: false,
-      img: 'assets/dishes/garlic-prawns-platter.jpg',
-      desc: 'Flame-grilled whole king prawns brushed with chili-herb butter, accompanied by crisp frites and garden greens.',
-    },
-    {
-      id: 'grilled-sea-bream',
-      name: 'Herb-Grilled Whole Sea Bream',
-      category: 'seafood',
-      price: 4450,
-      spice: 1,
-      spiceLabel: 'Aromatic Herb',
-      tag: 'Daily Catch',
-      featured: false,
-      img: 'assets/dishes/grilled-sea-bream.jpg',
-      desc: 'Whole Mediterranean-cut sea bream char-grilled with lemon, crushed pepper, olive oil mash, and roasted seasonal vegetables.',
-    },
-    {
-      id: 'crispy-calamari',
-      name: 'Ceylon Pepper Crispy Calamari',
-      category: 'seafood',
-      price: 2850,
-      spice: 2,
-      spiceLabel: 'Warm & Spiced',
-      tag: '',
-      featured: false,
-      img: 'assets/dishes/crispy-calamari.jpg',
-      desc: 'Tender squid rings tossed in spiced rice-flour crunch with red chili rings, scallions, lemon, and crisp golden frites.',
-    },
-    {
-      id: 'fish-cutlets',
-      name: 'Sri Lankan Fish Cutlets',
-      category: 'starters-soups',
-      price: 1250,
-      spice: 2,
-      spiceLabel: 'Warm & Spiced',
-      tag: 'Tea-Time Classic',
-      featured: false,
-      img: 'assets/dishes/fish-cutlets.jpg',
-      desc: 'Golden crumb-crusted mackerel & spiced potato croquettes seasoned with Ceylon curry powder, served with duo chili & garlic dips.',
-    },
-    {
-      id: 'mutton-rolls',
-      name: 'Crispy Sri Lankan Mutton & Fish Rolls',
-      category: 'starters-soups',
-      price: 1150,
-      spice: 2,
-      spiceLabel: 'Warm & Spiced',
-      tag: 'Short Eats',
-      featured: false,
-      img: 'assets/dishes/mutton-rolls.jpg',
-      desc: 'Hand-rolled savory crepes stuffed with spiced slow-cooked mutton & potato, breaded crisp and served with green chilies.',
-    },
-    {
-      id: 'spiced-cashews',
-      name: 'Devilled Roasted Cashews',
-      category: 'starters-soups',
-      price: 1450,
-      spice: 2,
-      spiceLabel: 'Warm & Spiced',
-      tag: 'Bar Bite',
-      featured: false,
-      img: 'assets/dishes/spiced-cashews.jpg',
-      desc: 'Whole plump cashews roasted golden in clarified butter with crispy curry leaves, sea salt, and crushed Ceylon red chili.',
-    },
-    {
-      id: 'beef-soup',
-      name: 'Hearty Spiced Beef Soup',
-      category: 'starters-soups',
-      price: 950,
-      spice: 1,
-      spiceLabel: 'Gentle Warmth',
-      tag: '',
-      featured: false,
-      img: 'assets/dishes/beef-soup.jpg',
-      desc: 'Slow-simmered Halal beef and root vegetable broth infused with black peppercorn, cinnamon bark, and fresh herbs.',
-    },
-    {
-      id: 'veg-soup',
-      name: 'Ceylon Vegetable Broth',
-      category: 'starters-soups',
-      price: 300,
-      spice: 1,
-      spiceLabel: 'Light & Clear',
-      tag: 'Light Starter',
-      featured: false,
-      img: 'assets/dishes/veg-soup.jpg',
-      desc: 'Delicate clear broth simmered with garden carrots, leeks, mushrooms, and subtle cracked white pepper.',
-    },
-    {
-      id: 'curd-treacle',
-      name: 'Clay-Pot Curd & Kithul Treacle',
-      category: 'beverages-desserts',
-      price: 1150,
-      spice: 0,
-      spiceLabel: 'Sweet & Tangy',
-      tag: 'Ruhuna Classic',
-      featured: false,
-      img: 'assets/dishes/curd-treacle.jpg',
-      desc: 'Traditional clay-pot cultured thick curd drizzled generously with pure golden Sri Lankan kithul palm treacle.',
-    },
-    {
-      id: 'wood-apple-nectar',
-      name: 'Wood Apple Nectar',
-      category: 'beverages-desserts',
-      price: 750,
-      spice: 0,
-      spiceLabel: 'Cooling Classic',
-      tag: 'Ceylon Exotic',
-      featured: false,
-      img: 'assets/dishes/wood-apple-nectar.jpg',
-      desc: 'Authentic Sri Lankan wood apple (divul) blended velvety smooth with kithul jaggery and chilled spring water.',
-    },
-    {
-      id: 'pineapple-gold',
-      name: 'Pure Golden Pineapple Juice',
-      category: 'beverages-desserts',
-      price: 750,
-      spice: 0,
-      spiceLabel: 'Cold Pressed',
-      tag: '',
-      featured: false,
-      img: 'assets/dishes/pineapple-gold.jpg',
-      desc: 'Sun-ripened Mauritius-variety golden pineapple pressed fresh to order with a hint of sea salt.',
-    },
-    {
-      id: 'avocado-juice',
-      name: 'Creamy Fresh Avocado Juice',
-      category: 'beverages-desserts',
-      price: 750,
-      spice: 0,
-      spiceLabel: 'Velvety Shake',
-      tag: '',
-      featured: false,
-      img: 'assets/dishes/avocado-juice.jpg',
-      desc: 'Ripe highland avocado whipped smooth with chilled milk, raw honey, and a delicate touch of lime.',
-    },
-    {
-      id: 'passion-mojito',
-      name: 'Passionfruit Mojito',
-      category: 'beverages-desserts',
-      price: 750,
-      spice: 0,
-      spiceLabel: 'Zero-Proof',
-      tag: 'Signature Cooler',
-      featured: false,
-      img: 'assets/dishes/passion-mojito.jpg',
-      desc: 'Muddled garden mint and fresh lime topped with Sri Lankan passionfruit pulp and sparkling soda.',
-    },
-    {
-      id: 'strawberry-mojito',
-      name: 'Strawberry Mojito',
-      category: 'beverages-desserts',
-      price: 750,
-      spice: 0,
-      spiceLabel: 'Zero-Proof',
-      tag: '',
-      featured: false,
-      img: 'assets/dishes/strawberry-mojito.jpg',
-      desc: 'Crushed ripe strawberries layered with cooling mint, pressed lime juice, and sparkling mineral mist.',
-    },
-    {
-      id: 'lime-quencher',
-      name: 'Ceylon Lime Quencher',
-      category: 'beverages-desserts',
-      price: 750,
-      spice: 0,
-      spiceLabel: 'Zero-Proof',
-      tag: '',
-      featured: false,
-      img: 'assets/dishes/lime-quencher.jpg',
-      desc: 'Crisp crushed-ice lime cooler infused with fresh mint sprigs and subtle palm sugar syrup.',
-    },
+  const dishImg = (slug) => ({
+    img: `assets/dishes/${slug}.jpg`,
+    thumb: `assets/dishes/thumbs/${slug}.webp`,
+  });
+
+  const MENU = [
+    { id: 'colombo-crab-curry', name: 'Colombo Crab Curry', category: 'seafood', price: 4950, spice: 3, spiceLabel: 'Fiery', tag: 'House Crown', featured: true, img: 'assets/img/hero-feast-lg.webp', thumb: 'assets/img/hero-feast-sm.webp', desc: 'Fresh mud crab simmered in roasted curry leaves, fenugreek and drumstick-infused coconut gravy with crushed black pepper. Served with roast paan or samba rice.' },
+    { id: 'kalu-pol-curry', name: 'Kalu Pol Beef or Mutton Curry', category: 'rice-curry', price: 3450, spice: 2, spiceLabel: 'Warm', tag: '100% Halal', featured: true, ...dishImg('kalu-pol-curry'), desc: 'Slow-braised Halal beef or tender mutton in deeply toasted coconut, dark-roasted Ceylon spices, tamarind and a goraka reduction.' },
+    { id: 'sri-lankan-lamprais', name: 'Sri Lankan Lamprais', category: 'rice-curry', price: 3250, spice: 2, spiceLabel: 'Balanced', tag: 'Royal Parcel', featured: true, img: 'assets/img/plating-lamprais-lg.webp', thumb: 'assets/img/plating-lamprais-sm.webp', desc: 'A Dutch-Burgher heirloom baked in banana leaf: ghee stock rice, spiced mutton curry, brinjal moju, ash plantain, seeni sambol and golden egg.' },
+    { id: 'chicken-kottu-roti', name: 'Chicken Kottu Roti', category: 'kottu-hoppers', price: 2450, spice: 2, spiceLabel: 'Warm', tag: 'Street Icon', featured: true, ...dishImg('chicken-kottu'), desc: 'Hand-stretched godamba roti chopped on a searing griddle with roasted chicken curry, farm egg, leeks and aromatic Ceylon gravy.' },
+    { id: 'egg-milk-hoppers', name: 'Egg & Milk Hoppers', category: 'kottu-hoppers', price: 1950, spice: 2, spiceLabel: 'Sambol side', tag: 'Artisan Appa', featured: true, ...dishImg('hoppers-bowl'), desc: 'Lacy, crisp-edged fermented rice and coconut hoppers with a spiced stir-fry, stone-ground lunu miris and rich sambol.' },
+    { id: 'devilled-prawns', name: 'Devilled Ceylon Prawns', category: 'seafood', price: 3850, spice: 3, spiceLabel: 'Fiery', tag: 'Signature Wok', featured: true, ...dishImg('devilled-prawns'), desc: 'Jumbo prawns flash-seared in a sweet-fiery chilli glaze with caramelised red onion, capsicum, tomato and crisp curry leaves.' },
+    { id: 'string-hoppers-chicken', name: 'String Hoppers & Chicken Curry', category: 'kottu-hoppers', price: 1850, spice: 2, spiceLabel: 'Warm', tag: 'Heritage', featured: true, ...dishImg('string-hoppers'), desc: 'Delicate steamed rice-vermicelli nests with slow-simmered chicken curry, creamy kiri hodi and fiery pol sambol.' },
+    { id: 'watalappan', name: 'Watalappan', category: 'beverages-desserts', price: 1350, spice: 0, spiceLabel: 'Sweet', tag: 'Royal Finale', featured: true, ...dishImg('watalappan'), desc: 'Silky steamed coconut custard sweetened with kithul palm jaggery, scented with cardamom and nutmeg, finished with toasted cashews.' },
+    { id: 'ceylon-ginger-tea', name: 'Ceylon Ginger Tea', category: 'beverages-desserts', price: 750, spice: 0, spiceLabel: 'Soothing', tag: 'Highland Leaf', ...dishImg('ceylon-ginger-tea'), desc: 'Nuwara Eliya highland black tea steeped with crushed ginger root, kithul treacle and a whisper of cardamom.' },
+    { id: 'yellow-rice-platter', name: 'Yellow Rice & Chicken Platter', category: 'rice-curry', price: 1500, spice: 2, spiceLabel: 'Balanced', tag: 'Chef Special', ...dishImg('yellow-rice-platter'), desc: 'Turmeric and pandan rice on banana leaf with roasted spiced chicken, boiled egg, fish cutlet and caramelised seeni sambol.' },
+    { id: 'pittu-kiri-hodi', name: 'Red & White Pittu with Kiri Hodi', category: 'kottu-hoppers', price: 550, spice: 1, spiceLabel: 'Gentle', tag: 'Traditional', ...dishImg('pittu-kiri-hodi'), desc: 'Bamboo-steamed red rice and coconut cylinders with velvety turmeric coconut-milk gravy and lunu miris.' },
+    { id: 'ginger-passion-cooler', name: 'Ginger Passion Cooler', category: 'beverages-desserts', price: 750, spice: 0, spiceLabel: 'Chilled', tag: 'House Craft', ...dishImg('ginger-passion'), desc: 'Fresh-pressed ginger shaken with tart passionfruit, bruised mint and sparkling crushed ice.' },
+    { id: 'hoppers-spread', name: 'Royal Hoppers Spread', category: 'kottu-hoppers', price: 2650, spice: 2, spiceLabel: 'Balanced', tag: 'To Share', ...dishImg('ceylon-breakfast-platter'), desc: 'Plain and egg hoppers, string hoppers, spiced chicken curry, dhal, kiri hodi and traditional sambols for the table.' },
+    { id: 'seafood-kottu', name: 'Seafood Prawn Kottu', category: 'kottu-hoppers', price: 2950, spice: 3, spiceLabel: 'Fiery', tag: 'Coastal Griddle', ...dishImg('seafood-kottu'), desc: 'Chopped godamba roti tossed with prawns, squid, farm egg, curry leaves and roasted Ceylon chilli paste.' },
+    { id: 'godamba-roti-curry', name: 'Godamba Roti & Curries', category: 'kottu-hoppers', price: 1450, spice: 2, spiceLabel: 'Warm', tag: '', ...dishImg('godamba-roti-curry'), desc: 'Flaky pan-griddled Sri Lankan flatbread, folded fresh and served with slow-simmered meat curry and tempered dhal.' },
+    { id: 'stuffed-beef-roti', name: 'Stuffed Beef Roti', category: 'kottu-hoppers', price: 1250, spice: 2, spiceLabel: 'Warm', tag: 'Savoury Fold', ...dishImg('beef-roti'), desc: 'Crisp triangular roti parcels filled with pepper-spiced Halal beef mince, onion and curry leaves, with house dips.' },
+    { id: 'stuffed-veg-roti', name: 'Stuffed Vegetable Roti', category: 'kottu-hoppers', price: 950, spice: 1, spiceLabel: 'Gentle', tag: 'Vegetarian', ...dishImg('veg-roti'), desc: 'Griddle-toasted godamba roti folded around curried potato, leeks, carrot and toasted mustard-seed masala.' },
+    { id: 'prawn-noodles', name: 'Colombo Prawn Noodles', category: 'kottu-hoppers', price: 2450, spice: 2, spiceLabel: 'Balanced', tag: '', ...dishImg('prawn-noodles'), desc: 'Wok-charred noodles with plump prawns, julienned vegetables, soy-chilli reduction and fried shallots.' },
+    { id: 'chicken-noodles', name: 'Spiced Chicken Noodles', category: 'kottu-hoppers', price: 2150, spice: 2, spiceLabel: 'Balanced', tag: '', ...dishImg('chicken-noodles'), desc: 'Wok-tossed noodles with spiced chicken strips, scrambled egg, leeks, carrot and crushed black pepper.' },
+    { id: 'pepper-beef-bistek', name: 'Pepper Beef Bistek', category: 'rice-curry', price: 2850, spice: 3, spiceLabel: 'Peppery', tag: 'Chef Cut', ...dishImg('pepper-beef-bistek'), desc: 'Halal beef medallions seared with cracked Ceylon pepper, caramelised onion and a vinegar glaze, with steamed rice.' },
+    { id: 'beef-stew', name: 'Ceylon Spiced Beef Stew', category: 'rice-curry', price: 2650, spice: 1, spiceLabel: 'Gentle', tag: 'Slow Braised', ...dishImg('beef-stew'), desc: 'Heirloom beef stew simmered with Ceylon cinnamon, cloves, baby carrots, potato and rich bone-broth gravy.' },
+    { id: 'ceylon-chicken-fry', name: 'Red-Spiced Chicken Fry', category: 'rice-curry', price: 2150, spice: 3, spiceLabel: 'Fiery', tag: '', ...dishImg('ceylon-chicken-fry'), desc: 'Crisp chicken marinated in Jaffna chilli paste, garlic and ginger, tossed with toasted curry leaves.' },
+    { id: 'assorted-veg-curry', name: 'Vegetable Rice & Curry', category: 'rice-curry', price: 1850, spice: 1, spiceLabel: 'Gentle', tag: 'Vegetarian', ...dishImg('assorted-veg-curry'), desc: 'A traditional spread of tempered brinjal, parippu dhal, green beans and crisp papadam with steamed rice.' },
+    { id: 'seafood-fried-rice', name: 'Ceylon Prawn Fried Rice', category: 'rice-curry', price: 2550, spice: 2, spiceLabel: 'Balanced', tag: '', ...dishImg('seafood-fried-rice'), desc: 'Basmati wok-fried with prawns, spring onion, bell pepper and aromatic Ceylon spice oil.' },
+    { id: 'beef-fried-rice', name: 'Spiced Beef Fried Rice', category: 'rice-curry', price: 2250, spice: 2, spiceLabel: 'Balanced', tag: '', ...dishImg('beef-fried-rice'), desc: 'Wok-seared Halal beef with fragrant rice, cabbage, carrot, leeks and roasted garlic.' },
+    { id: 'veg-fried-rice', name: 'Garden Vegetable Fried Rice', category: 'rice-curry', price: 1650, spice: 1, spiceLabel: 'Gentle', tag: 'Vegetarian', ...dishImg('veg-fried-rice'), desc: 'Basmati tossed with seasonal vegetables, sweet corn, purple cabbage and light soy-ginger seasoning.' },
+    { id: 'prawn-stew', name: 'Colombo Prawn Stew', category: 'seafood', price: 3650, spice: 1, spiceLabel: 'Gentle', tag: '', ...dishImg('prawn-stew'), desc: 'Tiger prawns poached in a spiced coconut and pepper broth with sweet onion, carrot and celery.' },
+    { id: 'fish-stew', name: 'Sri Lankan Fish Stew', category: 'seafood', price: 3150, spice: 1, spiceLabel: 'Gentle', tag: '', ...dishImg('fish-stew'), desc: 'Flaky white fish braised with whole peppercorns, sweet peppers, leeks and a silky coconut herb sauce.' },
+    { id: 'garlic-curry-prawns', name: 'Curry-Leaf Garlic Prawns', category: 'seafood', price: 3750, spice: 2, spiceLabel: 'Warm', tag: 'Coastal Roast', ...dishImg('garlic-curry-prawns'), desc: 'Pan-roasted king prawns with crisp curry leaves, charred garlic and a zesty coriander-mint green sambol.' },
+    { id: 'garlic-prawns-platter', name: 'Charred King Prawns & Frites', category: 'seafood', price: 4100, spice: 2, spiceLabel: 'Warm', tag: 'Grill Plate', ...dishImg('garlic-prawns-platter'), desc: 'Flame-grilled king prawns brushed with chilli-herb butter, with crisp frites and garden greens.' },
+    { id: 'grilled-sea-bream', name: 'Herb-Grilled Sea Bream', category: 'seafood', price: 4450, spice: 1, spiceLabel: 'Herby', tag: 'Daily Catch', ...dishImg('grilled-sea-bream'), desc: 'Whole sea bream char-grilled with lemon and crushed pepper, with olive-oil mash and roasted vegetables.' },
+    { id: 'crispy-calamari', name: 'Pepper Crispy Calamari', category: 'seafood', price: 2850, spice: 2, spiceLabel: 'Warm', tag: '', ...dishImg('crispy-calamari'), desc: 'Tender squid in a spiced rice-flour crust with red chilli, scallion, lemon and golden frites.' },
+    { id: 'fish-cutlets', name: 'Sri Lankan Fish Cutlets', category: 'starters-soups', price: 1250, spice: 2, spiceLabel: 'Warm', tag: 'Tea-Time Classic', ...dishImg('fish-cutlets'), desc: 'Crumbed mackerel and spiced potato croquettes seasoned with Ceylon curry powder, with chilli and garlic dips.' },
+    { id: 'mutton-rolls', name: 'Mutton & Fish Rolls', category: 'starters-soups', price: 1150, spice: 2, spiceLabel: 'Warm', tag: 'Short Eats', ...dishImg('mutton-rolls'), desc: 'Hand-rolled crepes filled with slow-cooked spiced mutton and potato, crumbed and fried crisp.' },
+    { id: 'spiced-cashews', name: 'Devilled Roasted Cashews', category: 'starters-soups', price: 1450, spice: 2, spiceLabel: 'Warm', tag: 'Bar Bite', ...dishImg('spiced-cashews'), desc: 'Whole cashews roasted in ghee with crisp curry leaves, sea salt and crushed Ceylon red chilli.' },
+    { id: 'beef-soup', name: 'Spiced Beef Soup', category: 'starters-soups', price: 950, spice: 1, spiceLabel: 'Gentle', tag: '', ...dishImg('beef-soup'), desc: 'Slow-simmered Halal beef and root-vegetable broth infused with black pepper, cinnamon bark and herbs.' },
+    { id: 'veg-soup', name: 'Ceylon Vegetable Broth', category: 'starters-soups', price: 300, spice: 1, spiceLabel: 'Light', tag: 'Light Starter', ...dishImg('veg-soup'), desc: 'A delicate clear broth of carrot, leeks and mushroom with cracked white pepper.' },
+    { id: 'curd-treacle', name: 'Curd & Kithul Treacle', category: 'beverages-desserts', price: 1150, spice: 0, spiceLabel: 'Sweet', tag: 'Island Classic', ...dishImg('curd-treacle'), desc: 'Thick clay-pot buffalo-style curd drizzled with pure golden kithul palm treacle.' },
+    { id: 'wood-apple-nectar', name: 'Wood Apple Nectar', category: 'beverages-desserts', price: 750, spice: 0, spiceLabel: 'Cooling', tag: 'Ceylon Exotic', ...dishImg('wood-apple-nectar'), desc: 'Sri Lankan wood apple (divul) blended smooth with kithul jaggery and chilled water.' },
+    { id: 'pineapple-gold', name: 'Golden Pineapple Juice', category: 'beverages-desserts', price: 750, spice: 0, spiceLabel: 'Fresh', tag: '', ...dishImg('pineapple-gold'), desc: 'Sun-ripened golden pineapple pressed to order with a pinch of sea salt.' },
+    { id: 'avocado-juice', name: 'Fresh Avocado Juice', category: 'beverages-desserts', price: 750, spice: 0, spiceLabel: 'Creamy', tag: '', ...dishImg('avocado-juice'), desc: 'Ripe avocado whipped with chilled milk, honey and a touch of lime — a Colombo favourite.' },
+    { id: 'passion-mojito', name: 'Passionfruit Mojito', category: 'beverages-desserts', price: 750, spice: 0, spiceLabel: 'Zero-proof', tag: 'Signature Cooler', ...dishImg('passion-mojito'), desc: 'Muddled mint and lime topped with passionfruit pulp and sparkling soda.' },
+    { id: 'strawberry-mojito', name: 'Strawberry Mojito', category: 'beverages-desserts', price: 750, spice: 0, spiceLabel: 'Zero-proof', tag: '', ...dishImg('strawberry-mojito'), desc: 'Crushed strawberries layered with cooling mint, pressed lime and sparkling water.' },
+    { id: 'lime-quencher', name: 'Ceylon Lime Quencher', category: 'beverages-desserts', price: 750, spice: 0, spiceLabel: 'Zero-proof', tag: '', ...dishImg('lime-quencher'), desc: 'A crushed-ice lime cooler with fresh mint and a little palm-sugar syrup.' },
   ];
 
-  /* =========================================================
-     ANIMATED GOLD CREST CANVAS FAVICON
-  ========================================================= */
-  const initAnimatedFavicon = () => {
-    const linkEl = document.getElementById('dynamic-favicon');
-    if (!linkEl) return;
-
-    const prefersReduced =
-      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
-    const canvas = document.createElement('canvas');
-    canvas.width = 64;
-    canvas.height = 64;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const crestImg = new Image();
-    crestImg.src = 'assets/favicon.png';
-
-    let angle = 0;
-    let timerId = null;
-
-    const drawFrame = () => {
-      if (document.hidden) return;
-      ctx.clearRect(0, 0, 64, 64);
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(32, 32, 27, 0, Math.PI * 2);
-      ctx.clip();
-      ctx.fillStyle = '#080808';
-      ctx.fillRect(0, 0, 64, 64);
-      ctx.drawImage(crestImg, 5, 5, 54, 54);
-      ctx.restore();
-
-      ctx.beginPath();
-      ctx.arc(32, 32, 29.5, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(212, 175, 55, 0.35)';
-      ctx.lineWidth = 1.8;
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.arc(32, 32, 29.5, angle, angle + Math.PI * 0.55);
-      const grad = ctx.createLinearGradient(0, 0, 64, 64);
-      grad.addColorStop(0, '#D4AF37');
-      grad.addColorStop(1, '#F3E5AB');
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = 3;
-      ctx.lineCap = 'round';
-      ctx.stroke();
-
-      angle = (angle + 0.22) % (Math.PI * 2);
-
-      try {
-        linkEl.href = canvas.toDataURL('image/png');
-      } catch {
-        if (timerId) clearInterval(timerId);
-      }
-    };
-
-    crestImg.onload = () => {
-      drawFrame();
-      timerId = setInterval(drawFrame, 110);
-    };
+  const ICONS = {
+    zoom: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
   };
 
-  /* =========================================================
-     PRELOADER (HOME FIRST VISIT)
-  ========================================================= */
+  const formatPKR = (n) => `Rs ${n.toLocaleString('en-PK')}`;
+
+  const escapeHTML = (str) =>
+    String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  const spiceHTML = (level, label) => {
+    if (!level) {
+      return `<span class="spice" title="${escapeHTML(label)}"><span class="spice__pips spice__pips--sweet" aria-hidden="true"><i></i></span>${escapeHTML(label)}</span>`;
+    }
+    const pips = [1, 2, 3].map((n) => `<i class="${n <= level ? 'is-on' : ''}"></i>`).join('');
+    return `<span class="spice"><span class="spice__pips" aria-hidden="true">${pips}</span><span>${escapeHTML(label)}<span class="sr-only"> spice, ${level} of 3</span></span></span>`;
+  };
+
+  const dishCard = (dish, index = 0) => {
+    const el = document.createElement('article');
+    el.className = 'dish-card';
+    el.style.setProperty('--i', String(Math.min(index, 12)));
+    el.innerHTML = `
+      <button type="button" class="dish-card__media" data-dish="${dish.id}" aria-label="View ${escapeHTML(dish.name)}">
+        <img src="${dish.thumb}" alt="${escapeHTML(dish.name)}" loading="lazy" decoding="async" width="640" height="580" />
+        ${dish.tag ? `<span class="dish-card__tag">${escapeHTML(dish.tag)}</span>` : ''}
+        <span class="dish-card__zoom" aria-hidden="true">${ICONS.zoom}</span>
+      </button>
+      <div class="dish-card__body">
+        <div class="dish-card__head">
+          <h3 class="dish-card__name">${escapeHTML(dish.name)}</h3>
+          <span class="dish-card__price">${formatPKR(dish.price)}</span>
+        </div>
+        <p class="dish-card__desc">${escapeHTML(dish.desc)}</p>
+        <div class="dish-card__meta">
+          <span>${escapeHTML(CATEGORIES[dish.category] || '')}</span>
+          ${spiceHTML(dish.spice, dish.spiceLabel)}
+        </div>
+      </div>`;
+    return el;
+  };
+
+  /* =======================================================================
+     PRELOADER & HERO INTRO
+  ======================================================================= */
+  const playIntro = () => {
+    const hero = $('.hero, .page-hero');
+    if (!hero) return;
+    $$('[data-hero], .line > span', hero).forEach((el, i) => {
+      if (!el.style.getPropertyValue('--d')) el.style.setProperty('--d', `${120 + i * 110}ms`);
+    });
+    requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('is-in')));
+  };
+
   const initPreloader = () => {
-    const preloader = document.getElementById('preloader');
-    if (!preloader) {
-      document.body.classList.remove('is-loading');
-      document.querySelectorAll('.hero .reveal, .page-hero .reveal').forEach((el) => {
-        el.classList.add('is-visible');
-      });
-      return;
+    const pre = $('#preloader');
+    if (!pre) return playIntro();
+
+    let seen = false;
+    try { seen = sessionStorage.getItem('crf_seen') === '1'; } catch (_) { /* storage blocked */ }
+
+    if (seen || reduceMotion) {
+      pre.remove();
+      document.body.classList.remove('is-preloading');
+      return playIntro();
     }
 
-    const revealHero = () => {
-      document.querySelectorAll('.hero .reveal').forEach((el, idx) => {
-        el.style.transitionDelay = `${idx * 85}ms`;
-        el.classList.add('is-visible');
-      });
+    const done = () => {
+      if (pre.classList.contains('is-done')) return;
+      pre.classList.add('is-done');
+      document.body.classList.remove('is-preloading', 'is-locked');
+      try { sessionStorage.setItem('crf_seen', '1'); } catch (_) { /* ignore */ }
+      setTimeout(playIntro, 280);
+      setTimeout(() => pre.remove(), 1200);
     };
 
-    const alreadyVisited = (() => {
-      try {
-        return sessionStorage.getItem('colombo_visited') === '1';
-      } catch {
-        return false;
-      }
-    })();
-
-    if (alreadyVisited) {
-      preloader.classList.add('is-hidden');
-      document.body.classList.remove('is-loading');
-      revealHero();
-      return;
-    }
-
-    const hidePreloader = () => {
-      preloader.classList.add('is-hidden');
-      document.body.classList.remove('is-loading');
-      try {
-        sessionStorage.setItem('colombo_visited', '1');
-      } catch {
-        // ignore storage restrictions
-      }
-      revealHero();
-    };
-
-    const minDelay = new Promise((resolve) => setTimeout(resolve, 680));
-    const pageLoaded = new Promise((resolve) => {
-      if (document.readyState === 'complete') {
-        resolve();
-      } else {
-        window.addEventListener('load', resolve, { once: true });
-      }
-    });
-
-    const safetyTimer = setTimeout(hidePreloader, 2400);
-
-    Promise.all([minDelay, pageLoaded]).then(() => {
-      clearTimeout(safetyTimer);
-      hidePreloader();
-    });
+    document.body.classList.add('is-locked');
+    const minTime = new Promise((r) => setTimeout(r, 1400));
+    const loaded = new Promise((r) => (document.readyState === 'complete' ? r() : window.addEventListener('load', r, { once: true })));
+    Promise.all([minTime, loaded]).then(done);
+    setTimeout(done, 3200); // safety net on slow connections
   };
 
-  /* =========================================================
-     HEADER SCROLL & SCROLL-TOP BUTTON
-  ========================================================= */
-  const initHeader = () => {
-    const header = document.getElementById('site-header');
-    const scrollTopBtn = document.getElementById('scroll-top-btn');
-    const hasFullHero = Boolean(document.querySelector('.hero'));
+  /* =======================================================================
+     HEADER, SCROLL PROGRESS, BACK-TO-TOP
+  ======================================================================= */
+  const initScrollUI = () => {
+    const header = $('#site-header');
+    const progress = $('.scroll-progress');
+    const toTop = $('.to-top');
+    const ring = toTop && $('.ring-fg', toTop);
+    const ringLen = ring ? 2 * Math.PI * Number(ring.getAttribute('r')) : 0;
+    if (ring) {
+      ring.style.strokeDasharray = String(ringLen);
+      ring.style.strokeDashoffset = String(ringLen);
+    }
 
-    const onScroll = () => {
+    let lastY = window.scrollY;
+    let ticking = false;
+
+    const update = () => {
       const y = window.scrollY;
-      if (header && hasFullHero) {
-        header.classList.toggle('is-scrolled', y > 36);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? Math.min(y / max, 1) : 0;
+
+      if (header) {
+        header.classList.toggle('is-scrolled', y > 40);
+        const menuOpen = document.body.classList.contains('menu-open');
+        const hide = !menuOpen && y > 420 && y > lastY + 2;
+        const show = y < lastY - 2 || y <= 420;
+        if (hide) header.classList.add('is-hidden');
+        else if (show) header.classList.remove('is-hidden');
+        document.body.classList.toggle('header-visible', !header.classList.contains('is-hidden'));
       }
-      if (scrollTopBtn) {
-        scrollTopBtn.hidden = y < 440;
+      if (progress) progress.style.transform = `scaleX(${pct})`;
+      if (toTop) {
+        toTop.classList.toggle('is-visible', y > 600);
+        if (ring) ring.style.strokeDashoffset = String(ringLen * (1 - pct));
       }
+      lastY = y;
+      ticking = false;
     };
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    update();
 
-    if (scrollTopBtn) {
-      scrollTopBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (toTop) {
+      toTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
       });
     }
   };
 
-  /* =========================================================
-     MOBILE FULL-SCREEN DRAWER
-  ========================================================= */
-  const initMobileDrawer = () => {
-    const toggleBtn = document.getElementById('nav-toggle');
-    const drawer = document.getElementById('mobile-drawer');
-    if (!toggleBtn || !drawer) return;
+  /* =======================================================================
+     MOBILE DRAWER
+  ======================================================================= */
+  const initDrawer = () => {
+    const btn = $('#menu-toggle');
+    const drawer = $('#drawer');
+    if (!btn || !drawer) return;
 
-    const drawerLinks = drawer.querySelectorAll('.mobile-nav-link, .btn');
+    $$('.drawer__item', drawer).forEach((li, i) => li.style.setProperty('--i', String(i)));
 
-    const setDrawerState = (open) => {
-      toggleBtn.classList.toggle('is-open', open);
+    const focusables = () => $$('a[href], button:not([disabled])', drawer).concat(btn);
+
+    const setOpen = (open) => {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       drawer.classList.toggle('is-open', open);
-      document.body.classList.toggle('drawer-open', open);
-      toggleBtn.setAttribute('aria-expanded', String(open));
       drawer.setAttribute('aria-hidden', String(!open));
+      drawer.inert = !open;
+      document.body.classList.toggle('menu-open', open);
+      document.body.classList.toggle('is-locked', open);
+      if (open) {
+        const first = $('.drawer__link', drawer);
+        setTimeout(() => first && first.focus({ preventScroll: true }), 350);
+      }
     };
 
-    toggleBtn.addEventListener('click', () => {
-      setDrawerState(!drawer.classList.contains('is-open'));
-    });
-
-    drawerLinks.forEach((el) => {
-      el.addEventListener('click', () => setDrawerState(false));
-    });
+    drawer.inert = true;
+    btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+    $$('a', drawer).forEach((a) => a.addEventListener('click', () => setOpen(false)));
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
-        setDrawerState(false);
-        toggleBtn.focus();
+      if (!drawer.classList.contains('is-open')) return;
+      if (e.key === 'Escape') {
+        setOpen(false);
+        btn.focus();
+      } else if (e.key === 'Tab') {
+        const items = focusables();
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
+    });
+
+    window.matchMedia('(min-width: 1080px)').addEventListener('change', (mq) => {
+      if (mq.matches) setOpen(false);
     });
   };
 
-  /* =========================================================
-     INTERSECTION OBSERVER STAGGERED REVEAL
-  ========================================================= */
-  const initScrollReveal = () => {
-    const revealEls = Array.from(document.querySelectorAll('.reveal')).filter(
-      (el) => !el.closest('.hero')
-    );
+  /* =======================================================================
+     SCROLL REVEALS, COUNTERS, PARALLAX
+  ======================================================================= */
+  const initReveals = () => {
+    $$('[data-stagger]').forEach((group) => {
+      const step = Number(group.dataset.stagger) || 110;
+      $$('[data-reveal]', group).forEach((el, i) => el.style.setProperty('--d', `${i * step}ms`));
+    });
 
-    if (!revealEls.length) return;
-
-    if (!('IntersectionObserver' in window)) {
-      revealEls.forEach((el) => el.classList.add('is-visible'));
+    const els = $$('[data-reveal]');
+    if (!('IntersectionObserver' in window) || reduceMotion) {
+      els.forEach((el) => el.classList.add('is-in'));
       return;
     }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
 
-    const observer = new IntersectionObserver(
-      (entries, obs) => {
-        const visible = entries.filter((entry) => entry.isIntersecting);
-        visible.forEach((entry, index) => {
-          entry.target.style.transitionDelay = `${Math.min(index * 70, 280)}ms`;
-          entry.target.classList.add('is-visible');
-          obs.unobserve(entry.target);
-        });
-      },
-      {
-        threshold: 0.08,
-        rootMargin: '0px 0px -24px 0px',
-      }
-    );
+    // A fully clipped element never "intersects", so clip reveals watch their parent instead.
+    const clipIO = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        $$(':scope > [data-reveal="clip"]', entry.target).forEach((el) => el.classList.add('is-in'));
+        clipIO.unobserve(entry.target);
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
 
-    revealEls.forEach((el) => observer.observe(el));
+    els.forEach((el) => {
+      if (el.dataset.reveal === 'clip' && el.parentElement) clipIO.observe(el.parentElement);
+      else io.observe(el);
+    });
   };
 
-  /* =========================================================
-     DISH CARD RENDERER & LIGHTBOX
-  ========================================================= */
-  const formatPKR = (num) => `PKR ${num.toLocaleString('en-PK')}`;
+  const initCounters = () => {
+    const nums = $$('[data-count]');
+    if (!nums.length) return;
+    const run = (el) => {
+      const target = Number(el.dataset.count);
+      const suffix = el.dataset.suffix || '';
+      if (reduceMotion) {
+        el.textContent = target + suffix;
+        return;
+      }
+      const dur = 1600;
+      const start = performance.now();
+      const tick = (now) => {
+        const t = Math.min((now - start) / dur, 1);
+        const eased = 1 - Math.pow(1 - t, 4);
+        el.textContent = Math.round(target * eased) + suffix;
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    if (!('IntersectionObserver' in window)) return nums.forEach(run);
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          run(e.target);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.6 });
+    nums.forEach((n) => io.observe(n));
+  };
 
-  const renderSpiceMeter = (spice, label) => {
-    if (spice === 0) {
-      return `
-        <span class="spice-meter" aria-label="${label}">
-          <span class="spice-meter__label">${label}</span>
-          <span class="spice-pips spice-pips--sweet" aria-hidden="true">
-            <i class="is-gold"></i>
-          </span>
-        </span>`;
-    }
+  const initParallax = () => {
+    const els = $$('[data-parallax]');
+    if (!els.length || reduceMotion) return;
+    const mq = window.matchMedia('(min-width: 768px)');
+    let ticking = false;
 
-    const pips = [1, 2, 3]
-      .map((n) => `<i class="${n <= spice ? 'is-lit' : ''}"></i>`)
+    const update = () => {
+      ticking = false;
+      if (!mq.matches) {
+        els.forEach((el) => { el.style.transform = ''; });
+        return;
+      }
+      const vh = window.innerHeight;
+      els.forEach((el) => {
+        const host = el.parentElement;
+        const rect = host.getBoundingClientRect();
+        if (rect.bottom < -100 || rect.top > vh + 100) return;
+        const speed = Number(el.dataset.parallax) || 0.12;
+        const offset = (rect.top + rect.height / 2 - vh / 2) * -speed;
+        el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+      });
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
+  };
+
+  /* =======================================================================
+     LIGHTBOX (dishes + photo gallery)
+  ======================================================================= */
+  const Lightbox = (() => {
+    const box = $('#lightbox');
+    if (!box) return { openDish() {}, openPhotos() {} };
+
+    const img = $('.lightbox__media img', box);
+    const title = $('.lightbox__title', box);
+    const eyebrow = $('[data-lb-eyebrow]', box);
+    const price = $('.lightbox__price', box);
+    const desc = $('.lightbox__desc', box);
+    const spice = $('[data-lb-spice]', box);
+    const prevBtn = $('.lightbox__nav--prev', box);
+    const nextBtn = $('.lightbox__nav--next', box);
+    const closeBtn = $('.lightbox__close', box);
+
+    let photos = [];
+    let index = 0;
+    let returnFocus = null;
+
+    const show = () => {
+      returnFocus = document.activeElement;
+      box.classList.add('is-open');
+      box.setAttribute('aria-hidden', 'false');
+      box.inert = false;
+      document.body.classList.add('is-locked');
+      setTimeout(() => closeBtn.focus({ preventScroll: true }), 50);
+    };
+
+    const close = () => {
+      box.classList.remove('is-open');
+      box.setAttribute('aria-hidden', 'true');
+      box.inert = true;
+      if (!document.body.classList.contains('menu-open')) document.body.classList.remove('is-locked');
+      if (returnFocus && returnFocus.focus) returnFocus.focus({ preventScroll: true });
+    };
+
+    const setContent = (o) => {
+      img.src = o.src;
+      img.alt = o.alt || o.title || '';
+      title.textContent = o.title || '';
+      eyebrow.textContent = o.eyebrow || '';
+      eyebrow.hidden = !o.eyebrow;
+      price.textContent = o.price || '';
+      price.hidden = !o.price;
+      desc.textContent = o.desc || '';
+      desc.hidden = !o.desc;
+      spice.innerHTML = o.spice || '';
+      spice.hidden = !o.spice;
+    };
+
+    const renderPhoto = () => {
+      const p = photos[index];
+      setContent({ src: p.src, alt: p.alt, title: p.caption, eyebrow: `${index + 1} / ${photos.length}` });
+    };
+    const step = (dir) => {
+      if (!photos.length) return;
+      index = (index + dir + photos.length) % photos.length;
+      renderPhoto();
+    };
+
+    box.inert = true;
+    $$('[data-lb-close]', box).forEach((el) => el.addEventListener('click', close));
+    prevBtn.addEventListener('click', () => step(-1));
+    nextBtn.addEventListener('click', () => step(1));
+
+    document.addEventListener('keydown', (e) => {
+      if (!box.classList.contains('is-open')) return;
+      if (e.key === 'Escape') close();
+      if (box.classList.contains('lightbox--photo')) {
+        if (e.key === 'ArrowLeft') step(-1);
+        if (e.key === 'ArrowRight') step(1);
+      }
+      if (e.key === 'Tab') {
+        const items = $$('button:not([hidden])', box).filter((b) => b.offsetParent !== null);
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    // Swipe for photos on touch
+    let sx = 0;
+    let sy = 0;
+    box.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    box.addEventListener('touchend', (e) => {
+      if (!box.classList.contains('lightbox--photo')) return;
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    return {
+      openDish(dish) {
+        box.classList.remove('lightbox--photo');
+        setContent({
+          src: dish.img,
+          alt: dish.name,
+          title: dish.name,
+          eyebrow: CATEGORIES[dish.category],
+          price: formatPKR(dish.price),
+          desc: dish.desc,
+          spice: spiceHTML(dish.spice, dish.spiceLabel),
+        });
+        show();
+      },
+      openPhotos(list, start) {
+        photos = list;
+        index = start;
+        box.classList.add('lightbox--photo');
+        renderPhoto();
+        show();
+      },
+    };
+  })();
+
+  // One delegated listener opens any dish card, anywhere
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-dish]');
+    if (!trigger) return;
+    const dish = MENU.find((d) => d.id === trigger.dataset.dish);
+    if (dish) Lightbox.openDish(dish);
+  });
+
+  /* =======================================================================
+     SIGNATURE SLIDER (home)
+  ======================================================================= */
+  const initSlider = (root) => {
+    const track = $('.slider__track', root);
+    const prev = $('[data-slider-prev]', root);
+    const next = $('[data-slider-next]', root);
+    const bar = $('.slider__progress span', root);
+    if (!track) return;
+
+    const stepSize = () => {
+      const first = track.children[0];
+      if (!first) return track.clientWidth;
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return first.getBoundingClientRect().width + gap;
+    };
+
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      const visible = track.clientWidth / track.scrollWidth;
+      const pos = max > 0 ? track.scrollLeft / max : 0;
+      if (bar) bar.style.transform = `translateX(${(pos * (1 - visible) / visible) * 100}%) scaleX(1)`;
+      if (bar) bar.style.width = `${visible * 100}%`;
+      if (prev) prev.disabled = track.scrollLeft < 4;
+      if (next) next.disabled = track.scrollLeft > max - 4;
+    };
+
+    prev && prev.addEventListener('click', () => track.scrollBy({ left: -stepSize(), behavior: 'smooth' }));
+    next && next.addEventListener('click', () => track.scrollBy({ left: stepSize(), behavior: 'smooth' }));
+    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+
+    // Mouse drag-to-scroll (touch uses native scrolling)
+    let down = false;
+    let moved = false;
+    let startX = 0;
+    let startScroll = 0;
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      down = true;
+      moved = false;
+      startX = e.clientX;
+      startScroll = track.scrollLeft;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 5 && !moved) {
+        moved = true;
+        track.classList.add('is-dragging');
+      }
+      if (moved) track.scrollLeft = startScroll - dx;
+    });
+    window.addEventListener('pointerup', () => {
+      if (!down) return;
+      down = false;
+      if (moved) {
+        track.classList.remove('is-dragging');
+        const s = stepSize();
+        track.scrollTo({ left: Math.round(track.scrollLeft / s) * s, behavior: 'smooth' });
+      }
+    });
+    track.addEventListener('click', (e) => {
+      if (moved) {
+        e.preventDefault();
+        e.stopPropagation();
+        moved = false;
+      }
+    }, true);
+
+    update();
+  };
+
+  const initFeatured = () => {
+    const track = $('#featured-track');
+    if (!track) return;
+    MENU.filter((d) => d.featured).forEach((d, i) => track.appendChild(dishCard(d, i)));
+    initSlider(track.closest('.slider'));
+  };
+
+  /* =======================================================================
+     FULL MENU PAGE
+  ======================================================================= */
+  const initMenuPage = () => {
+    const grid = $('#menu-grid');
+    if (!grid) return;
+    const chipsWrap = $('#menu-chips');
+    const search = $('#menu-search');
+    const count = $('#menu-count');
+    const empty = $('#menu-empty');
+    const reset = $('#menu-reset');
+
+    const params = new URLSearchParams(location.search);
+    let cat = CATEGORIES[params.get('cat')] ? params.get('cat') : 'all';
+    let q = '';
+
+    const cats = [['all', 'All dishes'], ...Object.entries(CATEGORIES)];
+    chipsWrap.innerHTML = cats
+      .map(([key, label]) => {
+        const n = key === 'all' ? MENU.length : MENU.filter((d) => d.category === key).length;
+        return `<button type="button" class="chip" data-cat="${key}" aria-pressed="${key === cat}">${escapeHTML(label)} <span class="chip__count">${n}</span></button>`;
+      })
       .join('');
 
-    return `
-      <span class="spice-meter" aria-label="Spice level: ${label} (${spice} of 3)">
-        <span class="spice-meter__label">${label}</span>
-        <span class="spice-pips" aria-hidden="true">${pips}</span>
-      </span>`;
-  };
-
-  const createDishCard = (dish, openLightbox) => {
-    const card = document.createElement('article');
-    card.className = 'menu-item';
-    card.dataset.category = dish.category;
-
-    const tagHtml = dish.tag ? `<span class="menu-item__tag">${dish.tag}</span>` : '';
-    const catLabel = CATEGORY_LABELS[dish.category] || 'Signature Dish';
-
-    card.innerHTML = `
-      <div class="menu-item__media" role="button" tabindex="0" aria-label="Inspect ${dish.name} photo">
-        <img src="${dish.img}" alt="${dish.name}" class="menu-item__img" loading="lazy" />
-        <div class="menu-item__media-vignette" aria-hidden="true"></div>
-        ${tagHtml}
-        <span class="menu-item__zoom-btn" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none">
-            <circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="1.5" />
-            <path d="M15.5 15.5L20 20M11 8.5V13.5M8.5 11H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-          </svg>
-        </span>
-      </div>
-      <div class="menu-item__body">
-        <div class="menu-item__header">
-          <h3 class="menu-item__name">${dish.name}</h3>
-          <span class="menu-item__price">${formatPKR(dish.price)}</span>
-        </div>
-        <p class="menu-item__desc">${dish.desc}</p>
-        <div class="menu-item__meta">
-          <span class="menu-item__cat">${catLabel}</span>
-          ${renderSpiceMeter(dish.spice, dish.spiceLabel)}
-        </div>
-      </div>
-    `;
-
-    const mediaEl = card.querySelector('.menu-item__media');
-    mediaEl.addEventListener('click', () => openLightbox(dish));
-    mediaEl.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openLightbox(dish);
-      }
-    });
-
-    return card;
-  };
-
-  const initLightbox = () => {
-    const lightbox = document.getElementById('dish-lightbox');
-    if (!lightbox) return () => {};
-
-    const lbImg = document.getElementById('lightbox-img');
-    const lbCat = document.getElementById('lightbox-cat');
-    const lbTitle = document.getElementById('lightbox-title');
-    const lbPrice = document.getElementById('lightbox-price');
-    const lbDesc = document.getElementById('lightbox-desc');
-    const lbSpice = document.getElementById('lightbox-spice');
-
-    const openLightbox = (dish) => {
-      if (!dish) return;
-      lbImg.src = dish.img;
-      lbImg.alt = dish.name;
-      lbCat.textContent = CATEGORY_LABELS[dish.category] || 'Signature Dish';
-      lbTitle.textContent = dish.name;
-      lbPrice.textContent = formatPKR(dish.price);
-      lbDesc.textContent = dish.desc;
-      lbSpice.innerHTML = renderSpiceMeter(dish.spice, dish.spiceLabel);
-
-      lightbox.classList.add('is-open');
-      lightbox.setAttribute('aria-hidden', 'false');
-      document.body.classList.add('modal-open');
+    const render = () => {
+      const term = q.trim().toLowerCase();
+      const list = MENU.filter((d) =>
+        (cat === 'all' || d.category === cat) &&
+        (!term || `${d.name} ${d.desc} ${d.tag} ${CATEGORIES[d.category]}`.toLowerCase().includes(term))
+      );
+      grid.replaceChildren(...list.map((d, i) => dishCard(d, i)));
+      empty.hidden = list.length > 0;
+      count.textContent = `${list.length} ${list.length === 1 ? 'dish' : 'dishes'}${cat !== 'all' ? ` in ${CATEGORIES[cat]}` : ''}${term ? ` matching “${q.trim()}”` : ''}`;
     };
 
-    const closeLightbox = () => {
-      lightbox.classList.remove('is-open');
-      lightbox.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('modal-open');
+    const setCat = (key, push = true) => {
+      cat = key;
+      $$('.chip', chipsWrap).forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.cat === key)));
+      const active = $(`.chip[data-cat="${key}"]`, chipsWrap);
+      if (active && chipsWrap.scrollWidth > chipsWrap.clientWidth) {
+        chipsWrap.scrollTo({ left: active.offsetLeft - chipsWrap.clientWidth / 2 + active.offsetWidth / 2, behavior: 'smooth' });
+      }
+      if (push) {
+        const url = new URL(location.href);
+        if (key === 'all') url.searchParams.delete('cat');
+        else url.searchParams.set('cat', key);
+        history.replaceState(null, '', url);
+      }
+      render();
     };
 
-    lightbox.querySelectorAll('.js-close-lightbox').forEach((el) => {
-      el.addEventListener('click', closeLightbox);
+    chipsWrap.addEventListener('click', (e) => {
+      const chip = e.target.closest('.chip');
+      if (chip) setCat(chip.dataset.cat);
     });
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
-        closeLightbox();
-      }
+    let t;
+    search.addEventListener('input', () => {
+      clearTimeout(t);
+      t = setTimeout(() => {
+        q = search.value;
+        render();
+      }, 120);
     });
 
-    return openLightbox;
+    reset.addEventListener('click', () => {
+      search.value = '';
+      q = '';
+      setCat('all');
+      search.focus();
+    });
+
+    render();
   };
 
-  const initMenuViews = (openLightbox) => {
-    // Home Page: 6 Featured Signature Highlights
-    const homePreviewGrid = document.getElementById('home-menu-preview');
-    if (homePreviewGrid) {
-      const highlights = MENU_ITEMS.filter((d) => d.featured).slice(0, 6);
-      highlights.forEach((dish) => {
-        homePreviewGrid.appendChild(createDishCard(dish, openLightbox));
+  /* =======================================================================
+     GALLERY (home bento + gallery page with filters)
+  ======================================================================= */
+  const initGalleries = () => {
+    $$('[data-gallery]').forEach((gal) => {
+      const items = () => $$('[data-photo]', gal).filter((el) => !el.closest('[hidden]'));
+      gal.addEventListener('click', (e) => {
+        const item = e.target.closest('[data-photo]');
+        if (!item) return;
+        const list = items();
+        const photos = list.map((el) => ({
+          src: el.dataset.photo,
+          alt: $('img', el).alt,
+          caption: el.dataset.caption || $('img', el).alt,
+        }));
+        Lightbox.openPhotos(photos, Math.max(list.indexOf(item), 0));
       });
-    }
+    });
 
-    // Menu Page: Full 44-Dish Interactive Gallery
-    const grid = document.getElementById('menu-grid');
-    if (!grid) return;
-
-    const searchInput = document.getElementById('menu-search');
-    const countBadge = document.getElementById('menu-count-badge');
-    const emptyEl = document.getElementById('menu-empty');
-    const resetBtn = document.getElementById('reset-menu-btn');
-    const tabs = Array.from(document.querySelectorAll('.filter-tab'));
-
-    let activeCategory = 'all';
-    let searchTerm = '';
-
-    const renderMenu = () => {
-      const q = searchTerm.trim().toLowerCase();
-      const filtered = MENU_ITEMS.filter((item) => {
-        const catOk = activeCategory === 'all' || item.category === activeCategory;
-        const qOk =
-          !q ||
-          item.name.toLowerCase().includes(q) ||
-          item.desc.toLowerCase().includes(q) ||
-          (CATEGORY_LABELS[item.category] || '').toLowerCase().includes(q);
-        return catOk && qOk;
-      });
-
-      grid.innerHTML = '';
-
-      if (emptyEl) {
-        emptyEl.hidden = filtered.length > 0;
-      }
-
-      if (countBadge) {
-        countBadge.textContent = `${filtered.length} ${filtered.length === 1 ? 'Dish' : 'Dishes'}`;
-      }
-
-      filtered.forEach((dish) => {
-        grid.appendChild(createDishCard(dish, openLightbox));
-      });
-    };
-
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        tabs.forEach((t) => {
-          t.classList.remove('is-active');
-          t.setAttribute('aria-selected', 'false');
+    const filters = $('#gallery-filters');
+    if (filters) {
+      const grid = $('#gallery-grid');
+      filters.addEventListener('click', (e) => {
+        const chip = e.target.closest('.chip');
+        if (!chip) return;
+        const f = chip.dataset.filter;
+        $$('.chip', filters).forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+        $$('.masonry__cell', grid).forEach((cell) => {
+          const show = f === 'all' || cell.dataset.type === f;
+          cell.hidden = !show;
+          if (show && !reduceMotion) {
+            cell.animate(
+              [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }],
+              { duration: 600, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+            );
+          }
         });
-        tab.classList.add('is-active');
-        tab.setAttribute('aria-selected', 'true');
-        activeCategory = tab.dataset.filter || 'all';
-        renderMenu();
+      });
+    }
+  };
+
+  /* =======================================================================
+     FAQ ACCORDION
+  ======================================================================= */
+  const initFaq = () => {
+    $$('.faq__q').forEach((q) => {
+      q.addEventListener('click', () => {
+        const open = q.getAttribute('aria-expanded') === 'true';
+        q.setAttribute('aria-expanded', String(!open));
       });
     });
-
-    if (searchInput) {
-      searchInput.addEventListener('input', (e) => {
-        searchTerm = e.target.value;
-        renderMenu();
-      });
-    }
-
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        searchTerm = '';
-        activeCategory = 'all';
-        if (searchInput) searchInput.value = '';
-        tabs.forEach((t) => {
-          const isAll = t.dataset.filter === 'all';
-          t.classList.toggle('is-active', isAll);
-          t.setAttribute('aria-selected', String(isAll));
-        });
-        renderMenu();
-      });
-    }
-
-    renderMenu();
   };
 
-  /* =========================================================
-     FOOTER YEAR
-  ========================================================= */
-  const initFooterYear = () => {
-    const yearEl = document.getElementById('year-now');
-    if (yearEl) {
-      yearEl.textContent = String(new Date().getFullYear());
+  /* =======================================================================
+     LIVE OPENING STATUS (Asia/Karachi)
+     Tue–Sun 12:30–23:30 · Fri prayer break 13:15–14:30 · Mon closed
+  ======================================================================= */
+  const HOURS = { open: 12 * 60 + 30, close: 23 * 60 + 30, friBreak: [13 * 60 + 15, 14 * 60 + 30], closedDay: 1 };
+  const fmtTime = (mins) => {
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    const ap = h >= 12 ? 'PM' : 'AM';
+    return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${ap}`;
+  };
+  const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+  const karachiNow = () => {
+    try {
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Karachi', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+      }).formatToParts(new Date());
+      const get = (t) => parts.find((p) => p.type === t).value;
+      return { day: DAYS.indexOf(get('weekday')), mins: (Number(get('hour')) % 24) * 60 + Number(get('minute')) };
+    } catch (_) {
+      const d = new Date();
+      return { day: d.getDay(), mins: d.getHours() * 60 + d.getMinutes() };
     }
   };
 
-  document.addEventListener('DOMContentLoaded', () => {
-    initAnimatedFavicon();
+  const openStatus = () => {
+    const { day, mins } = karachiNow();
+    const isOpenDay = (d) => d !== HOURS.closedDay;
+    const nextOpenDay = () => {
+      for (let i = 1; i <= 7; i += 1) {
+        const d = (day + i) % 7;
+        if (isOpenDay(d)) return i === 1 ? 'tomorrow' : DAYS[d];
+      }
+      return '';
+    };
+
+    if (!isOpenDay(day)) return { open: false, text: `Closed today · Opens ${nextOpenDay()} ${fmtTime(HOURS.open)}`, day };
+    if (mins < HOURS.open) return { open: false, text: `Closed · Opens today at ${fmtTime(HOURS.open)}`, day };
+    if (mins >= HOURS.close) return { open: false, text: `Closed · Opens ${nextOpenDay()} ${fmtTime(HOURS.open)}`, day };
+    if (day === 5 && mins >= HOURS.friBreak[0] && mins < HOURS.friBreak[1]) {
+      return { open: false, text: `Jumu'ah break · Back at ${fmtTime(HOURS.friBreak[1])}`, day };
+    }
+    return { open: true, text: `Open now · Until ${fmtTime(HOURS.close)}`, day };
+  };
+
+  const initOpenStatus = () => {
+    const targets = $$('[data-open-status]');
+    const rows = $$('.hours__row[data-days]');
+    if (!targets.length && !rows.length) return;
+    const apply = () => {
+      const s = openStatus();
+      targets.forEach((el) => {
+        const dot = $('.status-dot', el);
+        const txt = $('[data-open-text]', el) || el;
+        if (dot) {
+          dot.classList.toggle('is-open', s.open);
+          dot.classList.toggle('is-closed', !s.open);
+        }
+        txt.textContent = s.text;
+      });
+      rows.forEach((r) => r.classList.toggle('is-today', r.dataset.days.split(',').map(Number).includes(s.day)));
+    };
+    apply();
+    setInterval(apply, 60 * 1000);
+  };
+
+  /* =======================================================================
+     BOOT
+  ======================================================================= */
+  const boot = () => {
     initPreloader();
-    initHeader();
-    initMobileDrawer();
-    initScrollReveal();
-    const openLightbox = initLightbox();
-    initMenuViews(openLightbox);
-    initFooterYear();
-  });
+    initScrollUI();
+    initDrawer();
+    initFeatured();
+    initMenuPage();
+    initReveals();
+    initCounters();
+    initParallax();
+    initGalleries();
+    initFaq();
+    initOpenStatus();
+    $$('[data-year]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
