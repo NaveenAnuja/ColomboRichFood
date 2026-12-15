@@ -226,36 +226,46 @@
     const btn = $('#menu-toggle');
     const drawer = $('#drawer');
     if (!btn || !drawer) return;
+    const panel = $('.drawer__panel', drawer);
 
     $$('.drawer__item', drawer).forEach((li, i) => li.style.setProperty('--i', String(i)));
 
-    const focusables = () => $$('a[href], button:not([disabled])', drawer).concat(btn);
-
     const setOpen = (open) => {
       btn.setAttribute('aria-expanded', String(open));
-      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       drawer.classList.toggle('is-open', open);
       drawer.setAttribute('aria-hidden', String(!open));
       drawer.inert = !open;
       document.body.classList.toggle('menu-open', open);
       document.body.classList.toggle('is-locked', open);
       if (open) {
-        const first = $('.drawer__link', drawer);
-        setTimeout(() => first && first.focus({ preventScroll: true }), 350);
+        setTimeout(() => {
+          const target = $('.drawer__link[aria-current="page"]', drawer) || $('.drawer__link', drawer);
+          if (target) target.focus({ preventScroll: true });
+        }, 300);
+      } else {
+        btn.focus({ preventScroll: true });
       }
     };
 
     drawer.inert = true;
-    btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+    btn.addEventListener('click', () => setOpen(true));
+    $$('[data-drawer-close]', drawer).forEach((el) => el.addEventListener('click', () => setOpen(false)));
     $$('a', drawer).forEach((a) => a.addEventListener('click', () => setOpen(false)));
+
+    // Swipe right to close
+    let sx = null;
+    panel.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+    panel.addEventListener('touchend', (e) => {
+      if (sx !== null && e.changedTouches[0].clientX - sx > 70) setOpen(false);
+      sx = null;
+    }, { passive: true });
 
     document.addEventListener('keydown', (e) => {
       if (!drawer.classList.contains('is-open')) return;
       if (e.key === 'Escape') {
         setOpen(false);
-        btn.focus();
       } else if (e.key === 'Tab') {
-        const items = focusables();
+        const items = $$('a[href], button:not([disabled])', panel);
         const first = items[0];
         const last = items[items.length - 1];
         if (e.shiftKey && document.activeElement === first) {
@@ -269,7 +279,30 @@
     });
 
     window.matchMedia('(min-width: 1080px)').addEventListener('change', (mq) => {
-      if (mq.matches) setOpen(false);
+      if (mq.matches && drawer.classList.contains('is-open')) setOpen(false);
+    });
+  };
+
+  /* =======================================================================
+     FOOTER: cursor-following glow + back-to-top link
+  ======================================================================= */
+  const initFooter = () => {
+    $$('[data-to-top]').forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }));
+
+    const foot = $('.footer');
+    const glow = foot && $('.footer__glow', foot);
+    if (!glow || !finePointer || reduceMotion) return;
+    let raf = 0;
+    foot.addEventListener('pointermove', (e) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = foot.getBoundingClientRect();
+        glow.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        glow.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
     });
   };
 
@@ -784,6 +817,7 @@
     initPreloader();
     initScrollUI();
     initDrawer();
+    initFooter();
     initFeatured();
     initMenuPage();
     initReveals();
