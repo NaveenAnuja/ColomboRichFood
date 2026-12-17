@@ -22,63 +22,162 @@
      MENU DATA
   ======================================================================= */
   const CATEGORIES = {
-    'rice-curry': 'Rice & Curry',
-    'kottu-hoppers': 'Kottu, Hoppers & Roti',
-    seafood: 'Seafood',
-    'starters-soups': 'Short Eats & Soups',
-    'beverages-desserts': 'Desserts & Drinks',
+    "special-offers": "Special Offers",
+    "special-packs": "Special Packs",
+    "family-packs": "Family Packs",
+    "kottu": "Kottu",
+    "fried-rice": "Fried Rice & Lamprais",
+    "noodles": "Noodles",
+    "sl-specials": "Sri Lankan Specials",
+    "devilled": "Devilled, Fried & Stews",
+    "seafood": "Seafood Corner",
+    "short-eats": "Short Eats",
+    "appetizers": "Appetizers",
+    "soups": "Soups",
+    "healthy": "Healthy Corner",
+    "sides": "Side Dishes",
+    "desserts": "Desserts",
+    "juice": "Fresh Juice",
+    "hot-drinks": "Hot Beverages",
+    "soft-drinks": "Soft Drinks",
   };
 
-  const dishImg = (slug) => ({
-    img: `assets/dishes/${slug}.jpg`,
-    thumb: `assets/dishes/thumbs/${slug}.webp`,
-  });
-
+  // Source: MenuPilot public menu (menupilot.lk/shop/richfood-restaurant)
   const MENU = [
-    { id: 'colombo-crab-curry', name: 'Colombo Crab Curry', category: 'seafood', price: 4950, spice: 3, spiceLabel: 'Fiery', tag: 'House Crown', featured: true, img: 'assets/img/hero-feast-lg.webp', thumb: 'assets/img/hero-feast-sm.webp', desc: 'Fresh mud crab simmered in roasted curry leaves, fenugreek and drumstick-infused coconut gravy with crushed black pepper. Served with roast paan or samba rice.' },
-    { id: 'kalu-pol-curry', name: 'Kalu Pol Beef or Mutton Curry', category: 'rice-curry', price: 3450, spice: 2, spiceLabel: 'Warm', tag: '100% Halal', featured: true, ...dishImg('kalu-pol-curry'), desc: 'Slow-braised Halal beef or tender mutton in deeply toasted coconut, dark-roasted Ceylon spices, tamarind and a goraka reduction.' },
-    { id: 'sri-lankan-lamprais', name: 'Sri Lankan Lamprais', category: 'rice-curry', price: 3250, spice: 2, spiceLabel: 'Balanced', tag: 'Royal Parcel', featured: true, img: 'assets/img/plating-lamprais-lg.webp', thumb: 'assets/img/plating-lamprais-sm.webp', desc: 'A Dutch-Burgher heirloom baked in banana leaf: ghee stock rice, spiced mutton curry, brinjal moju, ash plantain, seeni sambol and golden egg.' },
-    { id: 'chicken-kottu-roti', name: 'Chicken Kottu Roti', category: 'kottu-hoppers', price: 2450, spice: 2, spiceLabel: 'Warm', tag: 'Street Icon', featured: true, ...dishImg('chicken-kottu'), desc: 'Hand-stretched godamba roti chopped on a searing griddle with roasted chicken curry, farm egg, leeks and aromatic Ceylon gravy.' },
-    { id: 'egg-milk-hoppers', name: 'Egg & Milk Hoppers', category: 'kottu-hoppers', price: 1950, spice: 2, spiceLabel: 'Sambol side', tag: 'Artisan Appa', featured: true, ...dishImg('hoppers-bowl'), desc: 'Lacy, crisp-edged fermented rice and coconut hoppers with a spiced stir-fry, stone-ground lunu miris and rich sambol.' },
-    { id: 'devilled-prawns', name: 'Devilled Ceylon Prawns', category: 'seafood', price: 3850, spice: 3, spiceLabel: 'Fiery', tag: 'Signature Wok', featured: true, ...dishImg('devilled-prawns'), desc: 'Jumbo prawns flash-seared in a sweet-fiery chilli glaze with caramelised red onion, capsicum, tomato and crisp curry leaves.' },
-    { id: 'string-hoppers-chicken', name: 'String Hoppers & Chicken Curry', category: 'kottu-hoppers', price: 1850, spice: 2, spiceLabel: 'Warm', tag: 'Heritage', featured: true, ...dishImg('string-hoppers'), desc: 'Delicate steamed rice-vermicelli nests with slow-simmered chicken curry, creamy kiri hodi and fiery pol sambol.' },
-    { id: 'watalappan', name: 'Watalappan', category: 'beverages-desserts', price: 1350, spice: 0, spiceLabel: 'Sweet', tag: 'Royal Finale', featured: true, ...dishImg('watalappan'), desc: 'Silky steamed coconut custard sweetened with kithul palm jaggery, scented with cardamom and nutmeg, finished with toasted cashews.' },
-    { id: 'ceylon-ginger-tea', name: 'Ceylon Ginger Tea', category: 'beverages-desserts', price: 750, spice: 0, spiceLabel: 'Soothing', tag: 'Highland Leaf', ...dishImg('ceylon-ginger-tea'), desc: 'Nuwara Eliya highland black tea steeped with crushed ginger root, kithul treacle and a whisper of cardamom.' },
-    { id: 'yellow-rice-platter', name: 'Yellow Rice & Chicken Platter', category: 'rice-curry', price: 1500, spice: 2, spiceLabel: 'Balanced', tag: 'Chef Special', ...dishImg('yellow-rice-platter'), desc: 'Turmeric and pandan rice on banana leaf with roasted spiced chicken, boiled egg, fish cutlet and caramelised seeni sambol.' },
-    { id: 'pittu-kiri-hodi', name: 'Red & White Pittu with Kiri Hodi', category: 'kottu-hoppers', price: 550, spice: 1, spiceLabel: 'Gentle', tag: 'Traditional', ...dishImg('pittu-kiri-hodi'), desc: 'Bamboo-steamed red rice and coconut cylinders with velvety turmeric coconut-milk gravy and lunu miris.' },
-    { id: 'ginger-passion-cooler', name: 'Ginger Passion Cooler', category: 'beverages-desserts', price: 750, spice: 0, spiceLabel: 'Chilled', tag: 'House Craft', ...dishImg('ginger-passion'), desc: 'Fresh-pressed ginger shaken with tart passionfruit, bruised mint and sparkling crushed ice.' },
-    { id: 'hoppers-spread', name: 'Royal Hoppers Spread', category: 'kottu-hoppers', price: 2650, spice: 2, spiceLabel: 'Balanced', tag: 'To Share', ...dishImg('ceylon-breakfast-platter'), desc: 'Plain and egg hoppers, string hoppers, spiced chicken curry, dhal, kiri hodi and traditional sambols for the table.' },
-    { id: 'seafood-kottu', name: 'Seafood Prawn Kottu', category: 'kottu-hoppers', price: 2950, spice: 3, spiceLabel: 'Fiery', tag: 'Coastal Griddle', ...dishImg('seafood-kottu'), desc: 'Chopped godamba roti tossed with prawns, squid, farm egg, curry leaves and roasted Ceylon chilli paste.' },
-    { id: 'godamba-roti-curry', name: 'Godamba Roti & Curries', category: 'kottu-hoppers', price: 1450, spice: 2, spiceLabel: 'Warm', tag: '', ...dishImg('godamba-roti-curry'), desc: 'Flaky pan-griddled Sri Lankan flatbread, folded fresh and served with slow-simmered meat curry and tempered dhal.' },
-    { id: 'stuffed-beef-roti', name: 'Stuffed Beef Roti', category: 'kottu-hoppers', price: 1250, spice: 2, spiceLabel: 'Warm', tag: 'Savoury Fold', ...dishImg('beef-roti'), desc: 'Crisp triangular roti parcels filled with pepper-spiced Halal beef mince, onion and curry leaves, with house dips.' },
-    { id: 'stuffed-veg-roti', name: 'Stuffed Vegetable Roti', category: 'kottu-hoppers', price: 950, spice: 1, spiceLabel: 'Gentle', tag: 'Vegetarian', ...dishImg('veg-roti'), desc: 'Griddle-toasted godamba roti folded around curried potato, leeks, carrot and toasted mustard-seed masala.' },
-    { id: 'prawn-noodles', name: 'Colombo Prawn Noodles', category: 'kottu-hoppers', price: 2450, spice: 2, spiceLabel: 'Balanced', tag: '', ...dishImg('prawn-noodles'), desc: 'Wok-charred noodles with plump prawns, julienned vegetables, soy-chilli reduction and fried shallots.' },
-    { id: 'chicken-noodles', name: 'Spiced Chicken Noodles', category: 'kottu-hoppers', price: 2150, spice: 2, spiceLabel: 'Balanced', tag: '', ...dishImg('chicken-noodles'), desc: 'Wok-tossed noodles with spiced chicken strips, scrambled egg, leeks, carrot and crushed black pepper.' },
-    { id: 'pepper-beef-bistek', name: 'Pepper Beef Bistek', category: 'rice-curry', price: 2850, spice: 3, spiceLabel: 'Peppery', tag: 'Chef Cut', ...dishImg('pepper-beef-bistek'), desc: 'Halal beef medallions seared with cracked Ceylon pepper, caramelised onion and a vinegar glaze, with steamed rice.' },
-    { id: 'beef-stew', name: 'Ceylon Spiced Beef Stew', category: 'rice-curry', price: 2650, spice: 1, spiceLabel: 'Gentle', tag: 'Slow Braised', ...dishImg('beef-stew'), desc: 'Heirloom beef stew simmered with Ceylon cinnamon, cloves, baby carrots, potato and rich bone-broth gravy.' },
-    { id: 'ceylon-chicken-fry', name: 'Red-Spiced Chicken Fry', category: 'rice-curry', price: 2150, spice: 3, spiceLabel: 'Fiery', tag: '', ...dishImg('ceylon-chicken-fry'), desc: 'Crisp chicken marinated in Jaffna chilli paste, garlic and ginger, tossed with toasted curry leaves.' },
-    { id: 'assorted-veg-curry', name: 'Vegetable Rice & Curry', category: 'rice-curry', price: 1850, spice: 1, spiceLabel: 'Gentle', tag: 'Vegetarian', ...dishImg('assorted-veg-curry'), desc: 'A traditional spread of tempered brinjal, parippu dhal, green beans and crisp papadam with steamed rice.' },
-    { id: 'seafood-fried-rice', name: 'Ceylon Prawn Fried Rice', category: 'rice-curry', price: 2550, spice: 2, spiceLabel: 'Balanced', tag: '', ...dishImg('seafood-fried-rice'), desc: 'Basmati wok-fried with prawns, spring onion, bell pepper and aromatic Ceylon spice oil.' },
-    { id: 'beef-fried-rice', name: 'Spiced Beef Fried Rice', category: 'rice-curry', price: 2250, spice: 2, spiceLabel: 'Balanced', tag: '', ...dishImg('beef-fried-rice'), desc: 'Wok-seared Halal beef with fragrant rice, cabbage, carrot, leeks and roasted garlic.' },
-    { id: 'veg-fried-rice', name: 'Garden Vegetable Fried Rice', category: 'rice-curry', price: 1650, spice: 1, spiceLabel: 'Gentle', tag: 'Vegetarian', ...dishImg('veg-fried-rice'), desc: 'Basmati tossed with seasonal vegetables, sweet corn, purple cabbage and light soy-ginger seasoning.' },
-    { id: 'prawn-stew', name: 'Colombo Prawn Stew', category: 'seafood', price: 3650, spice: 1, spiceLabel: 'Gentle', tag: '', ...dishImg('prawn-stew'), desc: 'Tiger prawns poached in a spiced coconut and pepper broth with sweet onion, carrot and celery.' },
-    { id: 'fish-stew', name: 'Sri Lankan Fish Stew', category: 'seafood', price: 3150, spice: 1, spiceLabel: 'Gentle', tag: '', ...dishImg('fish-stew'), desc: 'Flaky white fish braised with whole peppercorns, sweet peppers, leeks and a silky coconut herb sauce.' },
-    { id: 'garlic-curry-prawns', name: 'Curry-Leaf Garlic Prawns', category: 'seafood', price: 3750, spice: 2, spiceLabel: 'Warm', tag: 'Coastal Roast', ...dishImg('garlic-curry-prawns'), desc: 'Pan-roasted king prawns with crisp curry leaves, charred garlic and a zesty coriander-mint green sambol.' },
-    { id: 'garlic-prawns-platter', name: 'Charred King Prawns & Frites', category: 'seafood', price: 4100, spice: 2, spiceLabel: 'Warm', tag: 'Grill Plate', ...dishImg('garlic-prawns-platter'), desc: 'Flame-grilled king prawns brushed with chilli-herb butter, with crisp frites and garden greens.' },
-    { id: 'grilled-sea-bream', name: 'Herb-Grilled Sea Bream', category: 'seafood', price: 4450, spice: 1, spiceLabel: 'Herby', tag: 'Daily Catch', ...dishImg('grilled-sea-bream'), desc: 'Whole sea bream char-grilled with lemon and crushed pepper, with olive-oil mash and roasted vegetables.' },
-    { id: 'crispy-calamari', name: 'Pepper Crispy Calamari', category: 'seafood', price: 2850, spice: 2, spiceLabel: 'Warm', tag: '', ...dishImg('crispy-calamari'), desc: 'Tender squid in a spiced rice-flour crust with red chilli, scallion, lemon and golden frites.' },
-    { id: 'fish-cutlets', name: 'Sri Lankan Fish Cutlets', category: 'starters-soups', price: 1250, spice: 2, spiceLabel: 'Warm', tag: 'Tea-Time Classic', ...dishImg('fish-cutlets'), desc: 'Crumbed mackerel and spiced potato croquettes seasoned with Ceylon curry powder, with chilli and garlic dips.' },
-    { id: 'mutton-rolls', name: 'Mutton & Fish Rolls', category: 'starters-soups', price: 1150, spice: 2, spiceLabel: 'Warm', tag: 'Short Eats', ...dishImg('mutton-rolls'), desc: 'Hand-rolled crepes filled with slow-cooked spiced mutton and potato, crumbed and fried crisp.' },
-    { id: 'spiced-cashews', name: 'Devilled Roasted Cashews', category: 'starters-soups', price: 1450, spice: 2, spiceLabel: 'Warm', tag: 'Bar Bite', ...dishImg('spiced-cashews'), desc: 'Whole cashews roasted in ghee with crisp curry leaves, sea salt and crushed Ceylon red chilli.' },
-    { id: 'beef-soup', name: 'Spiced Beef Soup', category: 'starters-soups', price: 950, spice: 1, spiceLabel: 'Gentle', tag: '', ...dishImg('beef-soup'), desc: 'Slow-simmered Halal beef and root-vegetable broth infused with black pepper, cinnamon bark and herbs.' },
-    { id: 'veg-soup', name: 'Ceylon Vegetable Broth', category: 'starters-soups', price: 300, spice: 1, spiceLabel: 'Light', tag: 'Light Starter', ...dishImg('veg-soup'), desc: 'A delicate clear broth of carrot, leeks and mushroom with cracked white pepper.' },
-    { id: 'curd-treacle', name: 'Curd & Kithul Treacle', category: 'beverages-desserts', price: 1150, spice: 0, spiceLabel: 'Sweet', tag: 'Island Classic', ...dishImg('curd-treacle'), desc: 'Thick clay-pot buffalo-style curd drizzled with pure golden kithul palm treacle.' },
-    { id: 'wood-apple-nectar', name: 'Wood Apple Nectar', category: 'beverages-desserts', price: 750, spice: 0, spiceLabel: 'Cooling', tag: 'Ceylon Exotic', ...dishImg('wood-apple-nectar'), desc: 'Sri Lankan wood apple (divul) blended smooth with kithul jaggery and chilled water.' },
-    { id: 'pineapple-gold', name: 'Golden Pineapple Juice', category: 'beverages-desserts', price: 750, spice: 0, spiceLabel: 'Fresh', tag: '', ...dishImg('pineapple-gold'), desc: 'Sun-ripened golden pineapple pressed to order with a pinch of sea salt.' },
-    { id: 'avocado-juice', name: 'Fresh Avocado Juice', category: 'beverages-desserts', price: 750, spice: 0, spiceLabel: 'Creamy', tag: '', ...dishImg('avocado-juice'), desc: 'Ripe avocado whipped with chilled milk, honey and a touch of lime — a Colombo favourite.' },
-    { id: 'passion-mojito', name: 'Passionfruit Mojito', category: 'beverages-desserts', price: 750, spice: 0, spiceLabel: 'Zero-proof', tag: 'Signature Cooler', ...dishImg('passion-mojito'), desc: 'Muddled mint and lime topped with passionfruit pulp and sparkling soda.' },
-    { id: 'strawberry-mojito', name: 'Strawberry Mojito', category: 'beverages-desserts', price: 750, spice: 0, spiceLabel: 'Zero-proof', tag: '', ...dishImg('strawberry-mojito'), desc: 'Crushed strawberries layered with cooling mint, pressed lime and sparkling water.' },
-    { id: 'lime-quencher', name: 'Ceylon Lime Quencher', category: 'beverages-desserts', price: 750, spice: 0, spiceLabel: 'Zero-proof', tag: '', ...dishImg('lime-quencher'), desc: 'A crushed-ice lime cooler with fresh mint and a little palm-sugar syrup.' },
+    { id: "rich-lunch-combo", name: "Rich Lunch Combo", category: "special-offers", price: 600, img: "", thumb: "", desc: "" },
+    { id: "saturday-special-chicken", name: "Saturday Special Chicken", category: "special-offers", price: 1200, img: "", thumb: "", desc: "" },
+    { id: "chilli-paste", name: "Chilli Paste", category: "special-offers", price: 150, img: "", thumb: "", desc: "" },
+    { id: "coconut-rotti-pack-3-pcs", name: "Coconut Rotti Pack (3 pcs)", category: "special-packs", price: 800, img: "assets/menu/coconut-rotti-pack-3-pcs.webp", thumb: "assets/menu/thumbs/coconut-rotti-pack-3-pcs.webp", desc: "3 Coconut Rotti served with Katta Sambol and Beef / Chicken Curry." },
+    { id: "string-hoppers-pack-15-pcs", name: "String Hoppers Pack (15 pcs)", category: "special-packs", price: 750, featured: true, tag: "Heritage", img: "assets/menu/string-hoppers-pack-15-pcs.webp", thumb: "assets/menu/thumbs/string-hoppers-pack-15-pcs.webp", desc: "15 String Hoppers served with Chicken / Beef / Dhal Curry and Coconut Sambol." },
+    { id: "hopper-pack", name: "Hopper Pack", category: "special-packs", price: 600, featured: true, tag: "Breakfast Classic", img: "assets/menu/hopper-pack.webp", thumb: "assets/menu/thumbs/hopper-pack.webp", desc: "3 Plain Hoppers, 2 Egg Hoppers served with Katta Sambol and Gravy." },
+    { id: "pittu-pack", name: "Pittu Pack", category: "special-packs", price: 600, img: "assets/menu/pittu-pack.webp", thumb: "assets/menu/thumbs/pittu-pack.webp", desc: "2 Pittu served with Milk Curry and Katta Sambol." },
+    { id: "string-hoppers-with-fish-curry-15-pcs", name: "String Hoppers with Fish Curry (15 pcs)", category: "special-packs", price: 950, img: "", thumb: "", desc: "" },
+    { id: "mixed-kottu", name: "Mixed Kottu", category: "family-packs", price: 4950, img: "", thumb: "", desc: "" },
+    { id: "mixed-fried-rice", name: "Mixed Fried Rice", category: "family-packs", price: 4950, img: "", thumb: "", desc: "" },
+    { id: "seafood-nasi-goreng", name: "Seafood Nasi Goreng", category: "family-packs", price: 4950, img: "", thumb: "", desc: "" },
+    { id: "cheese-chicken-kottu", name: "Cheese Chicken Kottu", category: "kottu", sub: "Cheese Kottu", price: 1650, img: "assets/menu/cheese-chicken-kottu.webp", thumb: "assets/menu/thumbs/cheese-chicken-kottu.webp", desc: "" },
+    { id: "cheese-beef-kottu", name: "Cheese Beef Kottu", category: "kottu", sub: "Cheese Kottu", price: 1800, img: "assets/menu/cheese-beef-kottu.webp", thumb: "assets/menu/thumbs/cheese-beef-kottu.webp", desc: "" },
+    { id: "chicken-kottu", name: "Chicken Kottu", category: "kottu", sub: "Kottu", price: 1400, featured: true, tag: "Street Icon", img: "assets/menu/chicken-kottu.webp", thumb: "assets/menu/thumbs/chicken-kottu.webp", desc: "" },
+    { id: "beef-kottu", name: "Beef Kottu", category: "kottu", sub: "Kottu", price: 1600, img: "assets/menu/beef-kottu.webp", thumb: "assets/menu/thumbs/beef-kottu.webp", desc: "" },
+    { id: "mutton-kottu", name: "Mutton Kottu", category: "kottu", sub: "Kottu", price: 2000, img: "assets/menu/mutton-kottu.webp", thumb: "assets/menu/thumbs/mutton-kottu.webp", desc: "" },
+    { id: "seafood-kottu", name: "Seafood Kottu", category: "kottu", sub: "Kottu", price: 2000, img: "assets/menu/seafood-kottu.webp", thumb: "assets/menu/thumbs/seafood-kottu.webp", desc: "" },
+    { id: "egg-kottu", name: "Egg Kottu", category: "kottu", sub: "Kottu", price: 1200, img: "assets/menu/egg-kottu.webp", thumb: "assets/menu/thumbs/egg-kottu.webp", desc: "" },
+    { id: "vegetable-kottu", name: "Vegetable Kottu", category: "kottu", sub: "Kottu", price: 1000, img: "assets/menu/vegetable-kottu.webp", thumb: "assets/menu/thumbs/vegetable-kottu.webp", desc: "" },
+    { id: "kottu-mixed-kottu", name: "Mixed Kottu", category: "kottu", sub: "Kottu", price: 3000, img: "assets/menu/kottu-mixed-kottu.webp", thumb: "assets/menu/thumbs/kottu-mixed-kottu.webp", desc: "" },
+    { id: "string-hopper-chicken-kottu", name: "String Hopper Chicken Kottu", category: "kottu", sub: "String Hopper Kottu", price: 1400, img: "assets/menu/string-hopper-chicken-kottu.webp", thumb: "assets/menu/thumbs/string-hopper-chicken-kottu.webp", desc: "" },
+    { id: "string-hopper-beef-kottu", name: "String Hopper Beef Kottu", category: "kottu", sub: "String Hopper Kottu", price: 1600, img: "assets/menu/string-hopper-beef-kottu.webp", thumb: "assets/menu/thumbs/string-hopper-beef-kottu.webp", desc: "" },
+    { id: "string-hopper-mutton-kottu", name: "String Hopper Mutton Kottu", category: "kottu", sub: "String Hopper Kottu", price: 2000, img: "assets/menu/string-hopper-mutton-kottu.webp", thumb: "assets/menu/thumbs/string-hopper-mutton-kottu.webp", desc: "" },
+    { id: "string-hopper-egg-kottu", name: "String Hopper Egg Kottu", category: "kottu", sub: "String Hopper Kottu", price: 1200, img: "assets/menu/string-hopper-egg-kottu.webp", thumb: "assets/menu/thumbs/string-hopper-egg-kottu.webp", desc: "" },
+    { id: "string-hopper-mixed-kottu", name: "String Hopper Mixed Kottu", category: "kottu", sub: "String Hopper Kottu", price: 3000, img: "assets/menu/string-hopper-mixed-kottu.webp", thumb: "assets/menu/thumbs/string-hopper-mixed-kottu.webp", desc: "" },
+    { id: "string-hopper-seafood-kottu", name: "String Hopper Seafood Kottu", category: "kottu", sub: "String Hopper Kottu", price: 2000, img: "assets/menu/string-hopper-seafood-kottu.webp", thumb: "assets/menu/thumbs/string-hopper-seafood-kottu.webp", desc: "" },
+    { id: "chicken-fried-rice", name: "Chicken Fried Rice", category: "fried-rice", price: 1250, img: "assets/menu/chicken-fried-rice.webp", thumb: "assets/menu/thumbs/chicken-fried-rice.webp", desc: "" },
+    { id: "beef-fried-rice", name: "Beef Fried Rice", category: "fried-rice", price: 1400, img: "assets/menu/beef-fried-rice.webp", thumb: "assets/menu/thumbs/beef-fried-rice.webp", desc: "" },
+    { id: "mutton-fried-rice", name: "Mutton Fried Rice", category: "fried-rice", price: 1800, img: "assets/menu/mutton-fried-rice.webp", thumb: "assets/menu/thumbs/mutton-fried-rice.webp", desc: "" },
+    { id: "vegetable-fried-rice", name: "Vegetable Fried Rice", category: "fried-rice", price: 900, img: "assets/menu/vegetable-fried-rice.webp", thumb: "assets/menu/thumbs/vegetable-fried-rice.webp", desc: "" },
+    { id: "fried-rice-mixed-fried-rice", name: "Mixed Fried Rice", category: "fried-rice", price: 2500, img: "assets/menu/fried-rice-mixed-fried-rice.webp", thumb: "assets/menu/thumbs/fried-rice-mixed-fried-rice.webp", desc: "" },
+    { id: "nasi-goreng", name: "Nasi Goreng", category: "fried-rice", price: 2000, img: "assets/menu/nasi-goreng.webp", thumb: "assets/menu/thumbs/nasi-goreng.webp", desc: "" },
+    { id: "prawn-fried-rice", name: "Prawn Fried Rice", category: "fried-rice", price: 1300, img: "assets/menu/prawn-fried-rice.webp", thumb: "assets/menu/thumbs/prawn-fried-rice.webp", desc: "" },
+    { id: "lamprais-chicken", name: "Lamprais Chicken", category: "fried-rice", price: 1500, featured: true, tag: "Banana-Leaf Parcel", img: "assets/menu/lamprais-chicken.webp", thumb: "assets/menu/thumbs/lamprais-chicken.webp", desc: "" },
+    { id: "rice-fish", name: "Rice & Fish", category: "fried-rice", price: 1200, img: "", thumb: "", desc: "" },
+    { id: "lamprais", name: "Lamprais", category: "fried-rice", price: 1700, img: "", thumb: "", desc: "" },
+    { id: "lamprais-mutton", name: "Lamprais Mutton", category: "fried-rice", price: 2000, img: "", thumb: "", desc: "" },
+    { id: "rice-prawns", name: "Rice & Prawns", category: "fried-rice", price: 1500, img: "", thumb: "", desc: "" },
+    { id: "chicken-noodles", name: "Chicken Noodles", category: "noodles", price: 1500, img: "assets/menu/chicken-noodles.webp", thumb: "assets/menu/thumbs/chicken-noodles.webp", desc: "" },
+    { id: "beef-noodles", name: "Beef Noodles", category: "noodles", price: 1750, img: "assets/menu/beef-noodles.webp", thumb: "assets/menu/thumbs/beef-noodles.webp", desc: "" },
+    { id: "mutton-noodles", name: "Mutton Noodles", category: "noodles", price: 2500, img: "assets/menu/mutton-noodles.webp", thumb: "assets/menu/thumbs/mutton-noodles.webp", desc: "" },
+    { id: "fish-noodles", name: "Fish Noodles", category: "noodles", price: 1300, portions: [{"name": "Small", "price": 1300}, {"name": "Large", "price": 1450}], img: "assets/menu/fish-noodles.webp", thumb: "assets/menu/thumbs/fish-noodles.webp", desc: "" },
+    { id: "seafood-noodles", name: "Seafood Noodles", category: "noodles", price: 2000, img: "assets/menu/seafood-noodles.webp", thumb: "assets/menu/thumbs/seafood-noodles.webp", desc: "" },
+    { id: "rich-food-mixed-noodles", name: "Rich Food Mixed Noodles", category: "noodles", price: 3000, img: "assets/menu/rich-food-mixed-noodles.webp", thumb: "assets/menu/thumbs/rich-food-mixed-noodles.webp", desc: "" },
+    { id: "vegetable-noodles", name: "Vegetable Noodles", category: "noodles", price: 900, portions: [{"name": "Small", "price": 900}, {"name": "Large", "price": 1100}], img: "assets/menu/vegetable-noodles.webp", thumb: "assets/menu/thumbs/vegetable-noodles.webp", desc: "" },
+    { id: "string-hopper", name: "String Hopper", category: "sl-specials", price: 10, portions: [{"name": "White", "price": 10}, {"name": "Red", "price": 12}], img: "assets/menu/string-hopper.webp", thumb: "assets/menu/thumbs/string-hopper.webp", desc: "" },
+    { id: "milk-rice", name: "Milk Rice", category: "sl-specials", price: 250, img: "assets/menu/milk-rice.webp", thumb: "assets/menu/thumbs/milk-rice.webp", desc: "" },
+    { id: "coconut-rotti", name: "Coconut Rotti", category: "sl-specials", price: 140, img: "assets/menu/coconut-rotti.webp", thumb: "assets/menu/thumbs/coconut-rotti.webp", desc: "" },
+    { id: "egg-hopper", name: "Egg Hopper", category: "sl-specials", price: 120, img: "assets/menu/egg-hopper.webp", thumb: "assets/menu/thumbs/egg-hopper.webp", desc: "" },
+    { id: "plain-hopper", name: "Plain Hopper", category: "sl-specials", price: 50, img: "assets/menu/plain-hopper.webp", thumb: "assets/menu/thumbs/plain-hopper.webp", desc: "" },
+    { id: "pittu", name: "Pittu", category: "sl-specials", price: 250, img: "assets/menu/pittu.webp", thumb: "assets/menu/thumbs/pittu.webp", desc: "" },
+    { id: "devilled-hopper", name: "Devilled Hopper", category: "sl-specials", price: 200, img: "assets/menu/devilled-hopper.webp", thumb: "assets/menu/thumbs/devilled-hopper.webp", desc: "" },
+    { id: "cheese-hopper", name: "Cheese Hopper", category: "sl-specials", price: 200, img: "assets/menu/cheese-hopper.webp", thumb: "assets/menu/thumbs/cheese-hopper.webp", desc: "" },
+    { id: "pineapple", name: "Pineapple", category: "sl-specials", price: 1500, img: "", thumb: "", desc: "" },
+    { id: "beef-stew", name: "Beef Stew", category: "devilled", sub: "Stew", price: 1800, img: "assets/menu/beef-stew.webp", thumb: "assets/menu/thumbs/beef-stew.webp", desc: "" },
+    { id: "chicken-stew", name: "Chicken Stew", category: "devilled", sub: "Stew", price: 1500, img: "assets/menu/chicken-stew.webp", thumb: "assets/menu/thumbs/chicken-stew.webp", desc: "" },
+    { id: "fish-stew", name: "Fish Stew", category: "devilled", sub: "Stew", price: 1800, img: "assets/menu/fish-stew.webp", thumb: "assets/menu/thumbs/fish-stew.webp", desc: "" },
+    { id: "devilled-chicken", name: "Devilled Chicken", category: "devilled", sub: "Devilled", price: 1500, img: "assets/menu/devilled-chicken.webp", thumb: "assets/menu/thumbs/devilled-chicken.webp", desc: "" },
+    { id: "devilled-beef", name: "Devilled Beef", category: "devilled", sub: "Devilled", price: 1700, img: "assets/menu/devilled-beef.webp", thumb: "assets/menu/thumbs/devilled-beef.webp", desc: "" },
+    { id: "devilled-mutton", name: "Devilled Mutton", category: "devilled", sub: "Devilled", price: 2000, img: "assets/menu/devilled-mutton.webp", thumb: "assets/menu/thumbs/devilled-mutton.webp", desc: "" },
+    { id: "devilled-fish", name: "Devilled Fish", category: "devilled", sub: "Devilled", price: 1700, img: "assets/menu/devilled-fish.webp", thumb: "assets/menu/thumbs/devilled-fish.webp", desc: "" },
+    { id: "devilled-prawns", name: "Devilled Prawns", category: "devilled", sub: "Devilled", price: 2000, featured: true, tag: "Signature Wok", img: "assets/menu/devilled-prawns.webp", thumb: "assets/menu/thumbs/devilled-prawns.webp", desc: "" },
+    { id: "fried-beef", name: "Fried Beef", category: "devilled", sub: "Fried", price: 2100, img: "assets/menu/fried-beef.webp", thumb: "assets/menu/thumbs/fried-beef.webp", desc: "" },
+    { id: "fried-chicken", name: "Fried Chicken", category: "devilled", sub: "Fried", price: 2000, img: "assets/menu/fried-chicken.webp", thumb: "assets/menu/thumbs/fried-chicken.webp", desc: "" },
+    { id: "fried-mutton", name: "Fried Mutton", category: "devilled", sub: "Fried", price: 2500, img: "assets/menu/fried-mutton.webp", thumb: "assets/menu/thumbs/fried-mutton.webp", desc: "" },
+    { id: "fried-fish", name: "Fried Fish", category: "devilled", sub: "Fried", price: 2500, img: "assets/menu/fried-fish.webp", thumb: "assets/menu/thumbs/fried-fish.webp", desc: "" },
+    { id: "fried-prawns", name: "Fried Prawns", category: "devilled", sub: "Fried", price: 2500, img: "assets/menu/fried-prawns.webp", thumb: "assets/menu/thumbs/fried-prawns.webp", desc: "" },
+    { id: "hot-butter-prawns", name: "Hot Butter Prawns", category: "seafood", price: 2500, featured: true, tag: "Coastal", img: "assets/menu/hot-butter-prawns.webp", thumb: "assets/menu/thumbs/hot-butter-prawns.webp", desc: "" },
+    { id: "hot-butter-cuttlefish", name: "Hot Butter Cuttlefish", category: "seafood", price: 2900, img: "assets/menu/hot-butter-cuttlefish.webp", thumb: "assets/menu/thumbs/hot-butter-cuttlefish.webp", desc: "" },
+    { id: "grilled-whole-fish", name: "Grilled Whole Fish", category: "seafood", price: 2500, img: "assets/menu/grilled-whole-fish.webp", thumb: "assets/menu/thumbs/grilled-whole-fish.webp", desc: "" },
+    { id: "baked-crab", name: "Baked Crab", category: "seafood", price: 2900, featured: true, tag: "House Special", img: "assets/menu/baked-crab.webp", thumb: "assets/menu/thumbs/baked-crab.webp", desc: "" },
+    { id: "mixed-seafood-platter", name: "Mixed Seafood Platter", category: "seafood", price: 3900, img: "assets/menu/mixed-seafood-platter.webp", thumb: "assets/menu/thumbs/mixed-seafood-platter.webp", desc: "" },
+    { id: "beef-rotti", name: "Beef Rotti", category: "short-eats", price: 180, img: "assets/menu/beef-rotti.webp", thumb: "assets/menu/thumbs/beef-rotti.webp", desc: "Mixed with beef, vegetable and potato, onion, spices, toasted on the griddle." },
+    { id: "chicken-rotti", name: "Chicken Rotti", category: "short-eats", price: 160, img: "assets/menu/chicken-rotti.webp", thumb: "assets/menu/thumbs/chicken-rotti.webp", desc: "Mixed with chicken, vegetable and potato, onion, spices, toasted on the griddle." },
+    { id: "egg-roll", name: "Egg Roll", category: "short-eats", price: 150, img: "assets/menu/egg-roll.webp", thumb: "assets/menu/thumbs/egg-roll.webp", desc: "Blended potato, onion, spices with egg, deep fried." },
+    { id: "fish-cutlet", name: "Fish Cutlet", category: "short-eats", price: 100, img: "assets/menu/fish-cutlet.webp", thumb: "assets/menu/thumbs/fish-cutlet.webp", desc: "Blended potato, onion, spices with fish, deep fried." },
+    { id: "fish-roll", name: "Fish Roll", category: "short-eats", price: 150, img: "assets/menu/fish-roll.webp", thumb: "assets/menu/thumbs/fish-roll.webp", desc: "Blended potato, onion, spices with fish, deep fried." },
+    { id: "fish-rotti", name: "Fish Rotti", category: "short-eats", price: 170, img: "assets/menu/fish-rotti.webp", thumb: "assets/menu/thumbs/fish-rotti.webp", desc: "Blended potato, onion, spices with fish, toasted on the griddle." },
+    { id: "vegetable-rotti", name: "Vegetable Rotti", category: "short-eats", price: 120, img: "assets/menu/vegetable-rotti.webp", thumb: "assets/menu/thumbs/vegetable-rotti.webp", desc: "Mixed with vegetable and potato, onion, spices, toasted on the griddle." },
+    { id: "egg-rotti", name: "Egg Rotti", category: "short-eats", price: 150, img: "assets/menu/egg-rotti.webp", thumb: "assets/menu/thumbs/egg-rotti.webp", desc: "" },
+    { id: "plain-rotti", name: "Plain Rotti", category: "short-eats", price: 100, img: "assets/menu/plain-rotti.webp", thumb: "assets/menu/thumbs/plain-rotti.webp", desc: "" },
+    { id: "cheese-toast", name: "Cheese Toast", category: "appetizers", price: 400, img: "assets/menu/cheese-toast.webp", thumb: "assets/menu/thumbs/cheese-toast.webp", desc: "" },
+    { id: "garlic-toast", name: "Garlic Toast", category: "appetizers", price: 400, img: "assets/menu/garlic-toast.webp", thumb: "assets/menu/thumbs/garlic-toast.webp", desc: "" },
+    { id: "chicken-soup", name: "Chicken Soup", category: "soups", price: 400, img: "assets/menu/chicken-soup.webp", thumb: "assets/menu/thumbs/chicken-soup.webp", desc: "" },
+    { id: "vegetable-soup", name: "Vegetable Soup", category: "soups", price: 500, img: "assets/menu/vegetable-soup.webp", thumb: "assets/menu/thumbs/vegetable-soup.webp", desc: "" },
+    { id: "beef-soup", name: "Beef Soup", category: "soups", price: 500, img: "assets/menu/beef-soup.webp", thumb: "assets/menu/thumbs/beef-soup.webp", desc: "" },
+    { id: "vegetable-salad", name: "Vegetable Salad", category: "healthy", price: 650, img: "assets/menu/vegetable-salad.webp", thumb: "assets/menu/thumbs/vegetable-salad.webp", desc: "" },
+    { id: "mixed-vegetable-salad-with-fries", name: "Mixed Vegetable Salad with Fries", category: "healthy", price: 1000, img: "", thumb: "", desc: "" },
+    { id: "boiled-vegetable-platter", name: "Boiled Vegetable Platter", category: "healthy", price: 1500, img: "assets/menu/boiled-vegetable-platter.webp", thumb: "assets/menu/thumbs/boiled-vegetable-platter.webp", desc: "" },
+    { id: "coconut-sambol", name: "Coconut Sambol", category: "sides", price: 200, img: "assets/menu/coconut-sambol.webp", thumb: "assets/menu/thumbs/coconut-sambol.webp", desc: "" },
+    { id: "rice-cup", name: "Rice Cup", category: "sides", price: 500, img: "assets/menu/rice-cup.webp", thumb: "assets/menu/thumbs/rice-cup.webp", desc: "" },
+    { id: "fried-cashews", name: "Fried Cashews", category: "sides", price: 2000, img: "assets/menu/fried-cashews.webp", thumb: "assets/menu/thumbs/fried-cashews.webp", desc: "" },
+    { id: "fried-garlic", name: "Fried Garlic", category: "sides", price: 1000, img: "assets/menu/fried-garlic.webp", thumb: "assets/menu/thumbs/fried-garlic.webp", desc: "" },
+    { id: "papadam", name: "Papadam", category: "sides", price: 400, img: "assets/menu/papadam.webp", thumb: "assets/menu/thumbs/papadam.webp", desc: "" },
+    { id: "boiled-egg", name: "Boiled Egg", category: "sides", price: 100, img: "assets/menu/boiled-egg.webp", thumb: "assets/menu/thumbs/boiled-egg.webp", desc: "" },
+    { id: "cashews-with-garlic", name: "Cashews with Garlic", category: "sides", price: 2500, img: "", thumb: "", desc: "" },
+    { id: "french-fries", name: "French Fries", category: "sides", price: 800, img: "", thumb: "", desc: "" },
+    { id: "chicken-curry", name: "Chicken Curry", category: "sides", price: 600, img: "", thumb: "", desc: "" },
+    { id: "beef-curry", name: "Beef Curry", category: "sides", price: 700, img: "", thumb: "", desc: "" },
+    { id: "fish-curry", name: "Fish Curry", category: "sides", price: 700, img: "", thumb: "", desc: "" },
+    { id: "mutton-curry", name: "Mutton Curry", category: "sides", price: 800, img: "", thumb: "", desc: "" },
+    { id: "prawn-curry", name: "Prawn Curry", category: "sides", price: 800, img: "", thumb: "", desc: "" },
+    { id: "dhal-curry", name: "Dhal Curry", category: "sides", price: 400, img: "", thumb: "", desc: "" },
+    { id: "potato-curry", name: "Potato Curry", category: "sides", price: 400, img: "", thumb: "", desc: "" },
+    { id: "devilled-chips", name: "Devilled Chips", category: "sides", price: 3600, img: "", thumb: "", desc: "" },
+    { id: "sri-lankan-omelette", name: "Sri Lankan Omelette", category: "sides", price: 600, img: "", thumb: "", desc: "" },
+    { id: "sides-chilli-paste", name: "Chilli Paste", category: "sides", price: 150, img: "", thumb: "", desc: "" },
+    { id: "brinjal-moju", name: "Brinjal Moju", category: "sides", price: 600, img: "", thumb: "", desc: "" },
+    { id: "watalappan", name: "Watalappan", category: "desserts", price: 400, featured: true, tag: "Sweet Finale", img: "assets/menu/watalappan.webp", thumb: "assets/menu/thumbs/watalappan.webp", desc: "" },
+    { id: "curd-honey", name: "Curd & Honey", category: "desserts", price: 300, img: "assets/menu/curd-honey.webp", thumb: "assets/menu/thumbs/curd-honey.webp", desc: "" },
+    { id: "fruit-salad", name: "Fruit Salad", category: "desserts", price: 400, img: "", thumb: "", desc: "" },
+    { id: "ice-cream", name: "Ice Cream", category: "desserts", price: 300, img: "assets/menu/ice-cream.webp", thumb: "assets/menu/thumbs/ice-cream.webp", desc: "" },
+    { id: "fresh-pineapple-juice", name: "Fresh Pineapple Juice", category: "juice", price: 750, img: "assets/menu/fresh-pineapple-juice.webp", thumb: "assets/menu/thumbs/fresh-pineapple-juice.webp", desc: "" },
+    { id: "fresh-avocado-juice", name: "Fresh Avocado Juice", category: "juice", price: 750, img: "assets/menu/fresh-avocado-juice.webp", thumb: "assets/menu/thumbs/fresh-avocado-juice.webp", desc: "" },
+    { id: "fresh-wood-apple-juice", name: "Fresh Wood Apple Juice", category: "juice", price: 750, img: "assets/menu/fresh-wood-apple-juice.webp", thumb: "assets/menu/thumbs/fresh-wood-apple-juice.webp", desc: "" },
+    { id: "fresh-lime-quencher", name: "Fresh Lime Quencher", category: "juice", price: 750, img: "assets/menu/fresh-lime-quencher.webp", thumb: "assets/menu/thumbs/fresh-lime-quencher.webp", desc: "" },
+    { id: "passion-fruit-mojito", name: "Passion Fruit Mojito", category: "juice", price: 750, img: "assets/menu/passion-fruit-mojito.webp", thumb: "assets/menu/thumbs/passion-fruit-mojito.webp", desc: "" },
+    { id: "strawberry-mojito", name: "Strawberry Mojito", category: "juice", price: 750, img: "assets/menu/strawberry-mojito.webp", thumb: "assets/menu/thumbs/strawberry-mojito.webp", desc: "" },
+    { id: "ginger-passion", name: "Ginger Passion", category: "juice", price: 750, img: "assets/menu/ginger-passion.webp", thumb: "assets/menu/thumbs/ginger-passion.webp", desc: "" },
+    { id: "lime-juice", name: "Lime Juice", category: "juice", price: 750, img: "", thumb: "", desc: "" },
+    { id: "mojito", name: "Mojito", category: "juice", price: 850, img: "", thumb: "", desc: "" },
+    { id: "milk-coffee", name: "Milk Coffee", category: "hot-drinks", price: 450, img: "assets/menu/milk-coffee.webp", thumb: "assets/menu/thumbs/milk-coffee.webp", desc: "" },
+    { id: "black-tea", name: "Black Tea", category: "hot-drinks", price: 50, img: "assets/menu/black-tea.webp", thumb: "assets/menu/thumbs/black-tea.webp", desc: "" },
+    { id: "green-tea", name: "Green Tea", category: "hot-drinks", price: 150, img: "", thumb: "", desc: "" },
+    { id: "pepsi-can-250-ml", name: "Pepsi Can (250 ml)", category: "soft-drinks", price: 150, img: "assets/menu/pepsi-can-250-ml.webp", thumb: "assets/menu/thumbs/pepsi-can-250-ml.webp", desc: "" },
+    { id: "pepsi-bottle-345-ml", name: "Pepsi Bottle (345 ml)", category: "soft-drinks", price: 120, img: "assets/menu/pepsi-bottle-345-ml.webp", thumb: "assets/menu/thumbs/pepsi-bottle-345-ml.webp", desc: "" },
+    { id: "mirinda-can-250-ml", name: "Mirinda Can (250 ml)", category: "soft-drinks", price: 150, img: "assets/menu/mirinda-can-250-ml.webp", thumb: "assets/menu/thumbs/mirinda-can-250-ml.webp", desc: "" },
+    { id: "mineral-water-500-ml", name: "Mineral Water (500 ml)", category: "soft-drinks", price: 100, img: "assets/menu/mineral-water-500-ml.webp", thumb: "assets/menu/thumbs/mineral-water-500-ml.webp", desc: "" },
+    { id: "mineral-water-1-5-l", name: "Mineral Water (1.5 L)", category: "soft-drinks", price: 250, img: "assets/menu/mineral-water-1-5-l.webp", thumb: "assets/menu/thumbs/mineral-water-1-5-l.webp", desc: "" },
+    { id: "ginger-beer", name: "Ginger Beer", category: "soft-drinks", price: 300, img: "assets/menu/ginger-beer.webp", thumb: "assets/menu/thumbs/ginger-beer.webp", desc: "" },
+    { id: "7up-bottle-345-ml", name: "7UP Bottle (345 ml)", category: "soft-drinks", price: 120, img: "assets/menu/7up-bottle-345-ml.webp", thumb: "assets/menu/thumbs/7up-bottle-345-ml.webp", desc: "" },
+    { id: "ice-cubes", name: "Ice Cubes", category: "soft-drinks", price: 2500, img: "", thumb: "", desc: "" },
+    { id: "sprite-1-l", name: "Sprite (1 L)", category: "soft-drinks", price: 2500, img: "", thumb: "", desc: "" },
+    { id: "orange-juice", name: "Orange Juice", category: "soft-drinks", price: 3000, img: "", thumb: "", desc: "" },
   ];
 
   const ICONS = {
@@ -86,17 +185,12 @@
   };
 
   const formatPKR = (n) => `Rs ${n.toLocaleString('en-PK')}`;
+  const priceLabel = (dish) => (dish.portions ? `From ${formatPKR(dish.price)}` : formatPKR(dish.price));
+  const portionsText = (dish) => (dish.portions || []).map((p) => `${p.name} ${formatPKR(p.price)}`).join(' · ');
+  const PLACEHOLDER = 'assets/img/logo-600.webp';
 
   const escapeHTML = (str) =>
     String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-  const spiceHTML = (level, label) => {
-    if (!level) {
-      return `<span class="spice" title="${escapeHTML(label)}"><span class="spice__pips spice__pips--sweet" aria-hidden="true"><i></i></span>${escapeHTML(label)}</span>`;
-    }
-    const pips = [1, 2, 3].map((n) => `<i class="${n <= level ? 'is-on' : ''}"></i>`).join('');
-    return `<span class="spice"><span class="spice__pips" aria-hidden="true">${pips}</span><span>${escapeHTML(label)}<span class="sr-only"> spice, ${level} of 3</span></span></span>`;
-  };
 
   const dishCard = (dish, index = 0) => {
     const el = document.createElement('article');
@@ -104,19 +198,21 @@
     el.style.setProperty('--i', String(Math.min(index, 12)));
     el.innerHTML = `
       <button type="button" class="dish-card__media" data-dish="${dish.id}" aria-label="View ${escapeHTML(dish.name)}">
-        <img src="${dish.thumb}" alt="${escapeHTML(dish.name)}" loading="lazy" decoding="async" width="640" height="580" />
+        ${dish.thumb
+          ? `<img src="${dish.thumb}" alt="${escapeHTML(dish.name)}" loading="lazy" decoding="async" width="520" height="470" />`
+          : `<span class="dish-card__placeholder"><img src="assets/img/logo-mark.webp" alt="" loading="lazy" decoding="async" width="240" height="216" /></span>`}
         ${dish.tag ? `<span class="dish-card__tag">${escapeHTML(dish.tag)}</span>` : ''}
         <span class="dish-card__zoom" aria-hidden="true">${ICONS.zoom}</span>
       </button>
       <div class="dish-card__body">
         <div class="dish-card__head">
           <h3 class="dish-card__name">${escapeHTML(dish.name)}</h3>
-          <span class="dish-card__price">${formatPKR(dish.price)}</span>
+          <span class="dish-card__price">${priceLabel(dish)}</span>
         </div>
-        <p class="dish-card__desc">${escapeHTML(dish.desc)}</p>
+        ${dish.desc ? `<p class="dish-card__desc">${escapeHTML(dish.desc)}</p>` : ''}
+        ${dish.portions ? `<p class="dish-card__portions">${escapeHTML(portionsText(dish))}</p>` : ''}
         <div class="dish-card__meta">
-          <span>${escapeHTML(CATEGORIES[dish.category] || '')}</span>
-          ${spiceHTML(dish.spice, dish.spiceLabel)}
+          <span>${escapeHTML(dish.sub || CATEGORIES[dish.category] || '')}</span>
         </div>
       </div>`;
     return el;
@@ -506,14 +602,14 @@
     return {
       openDish(dish) {
         box.classList.remove('lightbox--photo');
+        box.classList.toggle('lightbox--noimg', !dish.img);
         setContent({
-          src: dish.img,
+          src: dish.img || PLACEHOLDER,
           alt: dish.name,
           title: dish.name,
-          eyebrow: CATEGORIES[dish.category],
-          price: formatPKR(dish.price),
-          desc: dish.desc,
-          spice: spiceHTML(dish.spice, dish.spiceLabel),
+          eyebrow: dish.sub ? `${CATEGORIES[dish.category]} · ${dish.sub}` : CATEGORIES[dish.category],
+          price: priceLabel(dish),
+          desc: [dish.desc, portionsText(dish)].filter(Boolean).join(' '),
         });
         show();
       },
@@ -521,6 +617,7 @@
         photos = list;
         index = start;
         box.classList.add('lightbox--photo');
+        box.classList.remove('lightbox--noimg');
         renderPhoto();
         show();
       },
@@ -631,7 +728,7 @@
     let cat = CATEGORIES[params.get('cat')] ? params.get('cat') : 'all';
     let q = '';
 
-    const cats = [['all', 'All dishes'], ...Object.entries(CATEGORIES)];
+    const cats = [['all', 'All items'], ...Object.entries(CATEGORIES)];
     chipsWrap.innerHTML = cats
       .map(([key, label]) => {
         const n = key === 'all' ? MENU.length : MENU.filter((d) => d.category === key).length;
@@ -643,11 +740,11 @@
       const term = q.trim().toLowerCase();
       const list = MENU.filter((d) =>
         (cat === 'all' || d.category === cat) &&
-        (!term || `${d.name} ${d.desc} ${d.tag} ${CATEGORIES[d.category]}`.toLowerCase().includes(term))
+        (!term || `${d.name} ${d.desc} ${d.tag || ''} ${d.sub || ''} ${CATEGORIES[d.category]}`.toLowerCase().includes(term))
       );
       grid.replaceChildren(...list.map((d, i) => dishCard(d, i)));
       empty.hidden = list.length > 0;
-      count.textContent = `${list.length} ${list.length === 1 ? 'dish' : 'dishes'}${cat !== 'all' ? ` in ${CATEGORIES[cat]}` : ''}${term ? ` matching “${q.trim()}”` : ''}`;
+      count.textContent = `${list.length} ${list.length === 1 ? 'item' : 'items'}${cat !== 'all' ? ` in ${CATEGORIES[cat]}` : ''}${term ? ` matching “${q.trim()}”` : ''}`;
     };
 
     const setCat = (key, push = true) => {
@@ -745,11 +842,11 @@
 
   /* =======================================================================
      LIVE OPENING STATUS (Asia/Karachi)
-     Tue–Sun 12:30–23:30 · Fri prayer break 13:15–14:30 · Mon closed
+     Every day 12:00 PM – 12:00 AM (midnight)
   ======================================================================= */
-  const HOURS = { open: 12 * 60 + 30, close: 23 * 60 + 30, friBreak: [13 * 60 + 15, 14 * 60 + 30], closedDay: 1 };
+  const HOURS = { open: 12 * 60, close: 24 * 60 };
   const fmtTime = (mins) => {
-    const h = Math.floor(mins / 60);
+    const h = Math.floor(mins / 60) % 24;
     const m = mins % 60;
     const ap = h >= 12 ? 'PM' : 'AM';
     return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${ap}`;
@@ -771,21 +868,8 @@
 
   const openStatus = () => {
     const { day, mins } = karachiNow();
-    const isOpenDay = (d) => d !== HOURS.closedDay;
-    const nextOpenDay = () => {
-      for (let i = 1; i <= 7; i += 1) {
-        const d = (day + i) % 7;
-        if (isOpenDay(d)) return i === 1 ? 'tomorrow' : DAYS[d];
-      }
-      return '';
-    };
-
-    if (!isOpenDay(day)) return { open: false, text: `Closed today · Opens ${nextOpenDay()} ${fmtTime(HOURS.open)}`, day };
     if (mins < HOURS.open) return { open: false, text: `Closed · Opens today at ${fmtTime(HOURS.open)}`, day };
-    if (mins >= HOURS.close) return { open: false, text: `Closed · Opens ${nextOpenDay()} ${fmtTime(HOURS.open)}`, day };
-    if (day === 5 && mins >= HOURS.friBreak[0] && mins < HOURS.friBreak[1]) {
-      return { open: false, text: `Jumu'ah break · Back at ${fmtTime(HOURS.friBreak[1])}`, day };
-    }
+    if (mins >= HOURS.close) return { open: false, text: `Closed · Opens tomorrow ${fmtTime(HOURS.open)}`, day };
     return { open: true, text: `Open now · Until ${fmtTime(HOURS.close)}`, day };
   };
 

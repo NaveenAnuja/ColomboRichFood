@@ -1301,6 +1301,24 @@ h1, h2, h3, h4, p, figure, blockquote, dl, dd { margin: 0; }
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+.dish-card__portions {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gold-soft);
+}
+.dish-card__placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 45%, var(--surface-2), var(--surface));
+}
+.dish-card__media .dish-card__placeholder img {
+  width: 34%;
+  height: auto;
+  object-fit: contain;
+  opacity: 0.55;
+}
 .dish-card__meta {
   display: flex;
   justify-content: space-between;
@@ -1315,17 +1333,6 @@ h1, h2, h3, h4, p, figure, blockquote, dl, dd { margin: 0; }
   text-transform: uppercase;
   color: var(--muted);
 }
-
-.spice { display: inline-flex; align-items: center; gap: 0.5rem; }
-.spice__pips { display: inline-flex; gap: 3px; }
-.spice__pips i {
-  width: 7px;
-  height: 12px;
-  border-radius: 7px 7px 7px 7px / 10px 10px 4px 4px;
-  background: rgba(196, 85, 47, 0.22);
-}
-.spice__pips i.is-on { background: var(--spice); }
-.spice__pips--sweet i { background: var(--gold); border-radius: 50%; width: 8px; height: 8px; }
 
 /* Slider */
 .slider { position: relative; }
@@ -1691,6 +1698,8 @@ h1, h2, h3, h4, p, figure, blockquote, dl, dd { margin: 0; }
   .lightbox:not(.lightbox--photo) .lightbox__media img { max-height: min(680px, calc(100svh - 4rem)); height: 100%; object-fit: cover; }
   .lightbox:not(.lightbox--photo) .lightbox__body { align-content: center; }
 }
+.lightbox--noimg .lightbox__media { display: grid; place-items: center; background: var(--surface); }
+.lightbox.lightbox--noimg .lightbox__media img { width: 40%; height: auto; max-height: 40svh; object-fit: contain; opacity: 0.6; padding: 2rem 0; }
 
 /* 14. REVIEWS & FAQ ------------------------------------------------------ */
 .reviews {
