@@ -44,17 +44,17 @@
 
   // Source: MenuPilot public menu (menupilot.lk/shop/richfood-restaurant)
   const MENU = [
-    { id: "rich-lunch-combo", name: "Rich Lunch Combo", category: "special-offers", price: 600, img: "", thumb: "", desc: "" },
-    { id: "saturday-special-chicken", name: "Saturday Special Chicken", category: "special-offers", price: 1200, img: "", thumb: "", desc: "" },
-    { id: "chilli-paste", name: "Chilli Paste", category: "special-offers", price: 150, img: "", thumb: "", desc: "" },
+    { id: "rich-lunch-combo", name: "Rich Lunch Combo", category: "special-offers", price: 600, credit: {"by": "avlxyz", "license": "CC BY-SA 2.0", "url": "https://www.flickr.com/photos/10559879@N00/2109413461"}, img: "assets/menu/rich-lunch-combo.webp", thumb: "assets/menu/thumbs/rich-lunch-combo.webp", desc: "" },
+    { id: "saturday-special-chicken", name: "Saturday Special Chicken", category: "special-offers", price: 1200, credit: {"by": "avlxyz", "license": "CC BY-SA 2.0", "url": "https://www.flickr.com/photos/10559879@N00/2109413707"}, img: "assets/menu/saturday-special-chicken.webp", thumb: "assets/menu/thumbs/saturday-special-chicken.webp", desc: "" },
+    { id: "chilli-paste", name: "Chilli Paste", category: "special-offers", price: 150, credit: {"by": "Windi Utari", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:SAMBAL_BAWANG.jpg"}, img: "assets/menu/chilli-paste.webp", thumb: "assets/menu/thumbs/chilli-paste.webp", desc: "" },
     { id: "coconut-rotti-pack-3-pcs", name: "Coconut Rotti Pack (3 pcs)", category: "special-packs", price: 800, img: "assets/menu/coconut-rotti-pack-3-pcs.webp", thumb: "assets/menu/thumbs/coconut-rotti-pack-3-pcs.webp", desc: "3 Coconut Rotti served with Katta Sambol and Beef / Chicken Curry." },
     { id: "string-hoppers-pack-15-pcs", name: "String Hoppers Pack (15 pcs)", category: "special-packs", price: 750, featured: true, tag: "Heritage", img: "assets/menu/string-hoppers-pack-15-pcs.webp", thumb: "assets/menu/thumbs/string-hoppers-pack-15-pcs.webp", desc: "15 String Hoppers served with Chicken / Beef / Dhal Curry and Coconut Sambol." },
     { id: "hopper-pack", name: "Hopper Pack", category: "special-packs", price: 600, featured: true, tag: "Breakfast Classic", img: "assets/menu/hopper-pack.webp", thumb: "assets/menu/thumbs/hopper-pack.webp", desc: "3 Plain Hoppers, 2 Egg Hoppers served with Katta Sambol and Gravy." },
     { id: "pittu-pack", name: "Pittu Pack", category: "special-packs", price: 600, img: "assets/menu/pittu-pack.webp", thumb: "assets/menu/thumbs/pittu-pack.webp", desc: "2 Pittu served with Milk Curry and Katta Sambol." },
-    { id: "string-hoppers-with-fish-curry-15-pcs", name: "String Hoppers with Fish Curry (15 pcs)", category: "special-packs", price: 950, img: "", thumb: "", desc: "" },
-    { id: "mixed-kottu", name: "Mixed Kottu", category: "family-packs", price: 4950, img: "", thumb: "", desc: "" },
-    { id: "mixed-fried-rice", name: "Mixed Fried Rice", category: "family-packs", price: 4950, img: "", thumb: "", desc: "" },
-    { id: "seafood-nasi-goreng", name: "Seafood Nasi Goreng", category: "family-packs", price: 4950, img: "", thumb: "", desc: "" },
+    { id: "string-hoppers-with-fish-curry-15-pcs", name: "String Hoppers with Fish Curry (15 pcs)", category: "special-packs", price: 950, credit: {"by": "istolethetv", "license": "CC BY 2.0", "url": "https://www.flickr.com/photos/44124401641@N01/8316102519"}, img: "assets/menu/string-hoppers-with-fish-curry-15-pcs.webp", thumb: "assets/menu/thumbs/string-hoppers-with-fish-curry-15-pcs.webp", desc: "" },
+    { id: "mixed-kottu", name: "Mixed Kottu", category: "family-packs", price: 4950, img: "assets/menu/kottu-mixed-kottu.webp", thumb: "assets/menu/thumbs/kottu-mixed-kottu.webp", desc: "" },
+    { id: "mixed-fried-rice", name: "Mixed Fried Rice", category: "family-packs", price: 4950, img: "assets/menu/fried-rice-mixed-fried-rice.webp", thumb: "assets/menu/thumbs/fried-rice-mixed-fried-rice.webp", desc: "" },
+    { id: "seafood-nasi-goreng", name: "Seafood Nasi Goreng", category: "family-packs", price: 4950, credit: {"by": "amrufm", "license": "CC BY 2.0", "url": "https://www.flickr.com/photos/92405724@N00/1383050715"}, img: "assets/menu/seafood-nasi-goreng.webp", thumb: "assets/menu/thumbs/seafood-nasi-goreng.webp", desc: "" },
     { id: "cheese-chicken-kottu", name: "Cheese Chicken Kottu", category: "kottu", sub: "Cheese Kottu", price: 1650, img: "assets/menu/cheese-chicken-kottu.webp", thumb: "assets/menu/thumbs/cheese-chicken-kottu.webp", desc: "" },
     { id: "cheese-beef-kottu", name: "Cheese Beef Kottu", category: "kottu", sub: "Cheese Kottu", price: 1800, img: "assets/menu/cheese-beef-kottu.webp", thumb: "assets/menu/thumbs/cheese-beef-kottu.webp", desc: "" },
     { id: "chicken-kottu", name: "Chicken Kottu", category: "kottu", sub: "Kottu", price: 1400, featured: true, tag: "Street Icon", img: "assets/menu/chicken-kottu.webp", thumb: "assets/menu/thumbs/chicken-kottu.webp", desc: "" },
@@ -78,10 +78,10 @@
     { id: "nasi-goreng", name: "Nasi Goreng", category: "fried-rice", price: 2000, img: "assets/menu/nasi-goreng.webp", thumb: "assets/menu/thumbs/nasi-goreng.webp", desc: "" },
     { id: "prawn-fried-rice", name: "Prawn Fried Rice", category: "fried-rice", price: 1300, img: "assets/menu/prawn-fried-rice.webp", thumb: "assets/menu/thumbs/prawn-fried-rice.webp", desc: "" },
     { id: "lamprais-chicken", name: "Lamprais Chicken", category: "fried-rice", price: 1500, featured: true, tag: "Banana-Leaf Parcel", img: "assets/menu/lamprais-chicken.webp", thumb: "assets/menu/thumbs/lamprais-chicken.webp", desc: "" },
-    { id: "rice-fish", name: "Rice & Fish", category: "fried-rice", price: 1200, img: "", thumb: "", desc: "" },
-    { id: "lamprais", name: "Lamprais", category: "fried-rice", price: 1700, img: "", thumb: "", desc: "" },
-    { id: "lamprais-mutton", name: "Lamprais Mutton", category: "fried-rice", price: 2000, img: "", thumb: "", desc: "" },
-    { id: "rice-prawns", name: "Rice & Prawns", category: "fried-rice", price: 1500, img: "", thumb: "", desc: "" },
+    { id: "rice-fish", name: "Rice & Fish", category: "fried-rice", price: 1200, credit: {"by": "Joegoaukfishcurry2", "license": "CC BY-SA 2.0", "url": "https://www.flickr.com/photos/51547452@N02/5190350696"}, img: "assets/menu/rice-fish.webp", thumb: "assets/menu/thumbs/rice-fish.webp", desc: "" },
+    { id: "lamprais", name: "Lamprais", category: "fried-rice", price: 1700, credit: {"by": "Dennis S. Hurd", "license": "CC BY 2.0", "url": "https://www.flickr.com/photos/43296902@N00/51807616564"}, img: "assets/menu/lamprais.webp", thumb: "assets/menu/thumbs/lamprais.webp", desc: "" },
+    { id: "lamprais-mutton", name: "Lamprais Mutton", category: "fried-rice", price: 2000, credit: {"by": "Dennis S. Hurd", "license": "CC0", "url": "https://www.flickr.com/photos/43296902@N00/6980091384"}, img: "assets/menu/lamprais-mutton.webp", thumb: "assets/menu/thumbs/lamprais-mutton.webp", desc: "" },
+    { id: "rice-prawns", name: "Rice & Prawns", category: "fried-rice", price: 1500, credit: {"by": "Joegoaukfishcurry2", "license": "CC BY-SA 2.0", "url": "https://www.flickr.com/photos/51547452@N02/7523533852"}, img: "assets/menu/rice-prawns.webp", thumb: "assets/menu/thumbs/rice-prawns.webp", desc: "" },
     { id: "chicken-noodles", name: "Chicken Noodles", category: "noodles", price: 1500, img: "assets/menu/chicken-noodles.webp", thumb: "assets/menu/thumbs/chicken-noodles.webp", desc: "" },
     { id: "beef-noodles", name: "Beef Noodles", category: "noodles", price: 1750, img: "assets/menu/beef-noodles.webp", thumb: "assets/menu/thumbs/beef-noodles.webp", desc: "" },
     { id: "mutton-noodles", name: "Mutton Noodles", category: "noodles", price: 2500, img: "assets/menu/mutton-noodles.webp", thumb: "assets/menu/thumbs/mutton-noodles.webp", desc: "" },
@@ -97,7 +97,7 @@
     { id: "pittu", name: "Pittu", category: "sl-specials", price: 250, img: "assets/menu/pittu.webp", thumb: "assets/menu/thumbs/pittu.webp", desc: "" },
     { id: "devilled-hopper", name: "Devilled Hopper", category: "sl-specials", price: 200, img: "assets/menu/devilled-hopper.webp", thumb: "assets/menu/thumbs/devilled-hopper.webp", desc: "" },
     { id: "cheese-hopper", name: "Cheese Hopper", category: "sl-specials", price: 200, img: "assets/menu/cheese-hopper.webp", thumb: "assets/menu/thumbs/cheese-hopper.webp", desc: "" },
-    { id: "pineapple", name: "Pineapple", category: "sl-specials", price: 1500, img: "", thumb: "", desc: "" },
+    { id: "pineapple", name: "Pineapple", category: "sl-specials", price: 1500, credit: {"by": "Don miraj", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Sliced_Pineapple.jpg"}, img: "assets/menu/pineapple.webp", thumb: "assets/menu/thumbs/pineapple.webp", desc: "" },
     { id: "beef-stew", name: "Beef Stew", category: "devilled", sub: "Stew", price: 1800, img: "assets/menu/beef-stew.webp", thumb: "assets/menu/thumbs/beef-stew.webp", desc: "" },
     { id: "chicken-stew", name: "Chicken Stew", category: "devilled", sub: "Stew", price: 1500, img: "assets/menu/chicken-stew.webp", thumb: "assets/menu/thumbs/chicken-stew.webp", desc: "" },
     { id: "fish-stew", name: "Fish Stew", category: "devilled", sub: "Stew", price: 1800, img: "assets/menu/fish-stew.webp", thumb: "assets/menu/thumbs/fish-stew.webp", desc: "" },
@@ -131,7 +131,7 @@
     { id: "vegetable-soup", name: "Vegetable Soup", category: "soups", price: 500, img: "assets/menu/vegetable-soup.webp", thumb: "assets/menu/thumbs/vegetable-soup.webp", desc: "" },
     { id: "beef-soup", name: "Beef Soup", category: "soups", price: 500, img: "assets/menu/beef-soup.webp", thumb: "assets/menu/thumbs/beef-soup.webp", desc: "" },
     { id: "vegetable-salad", name: "Vegetable Salad", category: "healthy", price: 650, img: "assets/menu/vegetable-salad.webp", thumb: "assets/menu/thumbs/vegetable-salad.webp", desc: "" },
-    { id: "mixed-vegetable-salad-with-fries", name: "Mixed Vegetable Salad with Fries", category: "healthy", price: 1000, img: "", thumb: "", desc: "" },
+    { id: "mixed-vegetable-salad-with-fries", name: "Mixed Vegetable Salad with Fries", category: "healthy", price: 1000, credit: {"by": "Daderot", "license": "CC0", "url": "https://commons.wikimedia.org/wiki/File:Salmon,_French_fries,_and_salad_-_Akaroa,_New_Zealand.jpg"}, img: "assets/menu/mixed-vegetable-salad-with-fries.webp", thumb: "assets/menu/thumbs/mixed-vegetable-salad-with-fries.webp", desc: "" },
     { id: "boiled-vegetable-platter", name: "Boiled Vegetable Platter", category: "healthy", price: 1500, img: "assets/menu/boiled-vegetable-platter.webp", thumb: "assets/menu/thumbs/boiled-vegetable-platter.webp", desc: "" },
     { id: "coconut-sambol", name: "Coconut Sambol", category: "sides", price: 200, img: "assets/menu/coconut-sambol.webp", thumb: "assets/menu/thumbs/coconut-sambol.webp", desc: "" },
     { id: "rice-cup", name: "Rice Cup", category: "sides", price: 500, img: "assets/menu/rice-cup.webp", thumb: "assets/menu/thumbs/rice-cup.webp", desc: "" },
@@ -139,22 +139,22 @@
     { id: "fried-garlic", name: "Fried Garlic", category: "sides", price: 1000, img: "assets/menu/fried-garlic.webp", thumb: "assets/menu/thumbs/fried-garlic.webp", desc: "" },
     { id: "papadam", name: "Papadam", category: "sides", price: 400, img: "assets/menu/papadam.webp", thumb: "assets/menu/thumbs/papadam.webp", desc: "" },
     { id: "boiled-egg", name: "Boiled Egg", category: "sides", price: 100, img: "assets/menu/boiled-egg.webp", thumb: "assets/menu/thumbs/boiled-egg.webp", desc: "" },
-    { id: "cashews-with-garlic", name: "Cashews with Garlic", category: "sides", price: 2500, img: "", thumb: "", desc: "" },
-    { id: "french-fries", name: "French Fries", category: "sides", price: 800, img: "", thumb: "", desc: "" },
-    { id: "chicken-curry", name: "Chicken Curry", category: "sides", price: 600, img: "", thumb: "", desc: "" },
-    { id: "beef-curry", name: "Beef Curry", category: "sides", price: 700, img: "", thumb: "", desc: "" },
-    { id: "fish-curry", name: "Fish Curry", category: "sides", price: 700, img: "", thumb: "", desc: "" },
-    { id: "mutton-curry", name: "Mutton Curry", category: "sides", price: 800, img: "", thumb: "", desc: "" },
-    { id: "prawn-curry", name: "Prawn Curry", category: "sides", price: 800, img: "", thumb: "", desc: "" },
-    { id: "dhal-curry", name: "Dhal Curry", category: "sides", price: 400, img: "", thumb: "", desc: "" },
-    { id: "potato-curry", name: "Potato Curry", category: "sides", price: 400, img: "", thumb: "", desc: "" },
-    { id: "devilled-chips", name: "Devilled Chips", category: "sides", price: 3600, img: "", thumb: "", desc: "" },
-    { id: "sri-lankan-omelette", name: "Sri Lankan Omelette", category: "sides", price: 600, img: "", thumb: "", desc: "" },
-    { id: "sides-chilli-paste", name: "Chilli Paste", category: "sides", price: 150, img: "", thumb: "", desc: "" },
-    { id: "brinjal-moju", name: "Brinjal Moju", category: "sides", price: 600, img: "", thumb: "", desc: "" },
+    { id: "cashews-with-garlic", name: "Cashews with Garlic", category: "sides", price: 2500, credit: {"by": "Choo Yut Shing from Singapore, Singapore", "license": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Roasted_Cashew_Nuts_(53550391740).jpg"}, img: "assets/menu/cashews-with-garlic.webp", thumb: "assets/menu/thumbs/cashews-with-garlic.webp", desc: "" },
+    { id: "french-fries", name: "French Fries", category: "sides", price: 800, credit: {"by": "StockSnap", "license": "CC0", "url": "https://commons.wikimedia.org/wiki/File:French_Fries.JPG"}, img: "assets/menu/french-fries.webp", thumb: "assets/menu/thumbs/french-fries.webp", desc: "" },
+    { id: "chicken-curry", name: "Chicken Curry", category: "sides", price: 600, credit: {"by": "Abhilashsnair", "license": "CC0", "url": "https://commons.wikimedia.org/wiki/File:Chicken_curry_Trivandrum.jpg"}, img: "assets/menu/chicken-curry.webp", thumb: "assets/menu/thumbs/chicken-curry.webp", desc: "" },
+    { id: "beef-curry", name: "Beef Curry", category: "sides", price: 700, credit: {"by": "Dr. Chinchu C.", "license": "CC BY 4.0", "url": "https://commons.wikimedia.org/wiki/File:Kerala_Beef_Curry.jpg"}, img: "assets/menu/beef-curry.webp", thumb: "assets/menu/thumbs/beef-curry.webp", desc: "" },
+    { id: "fish-curry", name: "Fish Curry", category: "sides", price: 700, credit: {"by": "Kalakki at Malayalam Wikipedia", "license": "CC BY-SA 2.5", "url": "https://commons.wikimedia.org/wiki/File:Meen_curry_2.JPG"}, img: "assets/menu/fish-curry.webp", thumb: "assets/menu/thumbs/fish-curry.webp", desc: "" },
+    { id: "mutton-curry", name: "Mutton Curry", category: "sides", price: 800, credit: {"by": "Sumit Surai", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Mutton_Channp.jpg"}, img: "assets/menu/mutton-curry.webp", thumb: "assets/menu/thumbs/mutton-curry.webp", desc: "" },
+    { id: "prawn-curry", name: "Prawn Curry", category: "sides", price: 800, credit: {"by": "Kamalica", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Masala_Prawn.jpg"}, img: "assets/menu/prawn-curry.webp", thumb: "assets/menu/thumbs/prawn-curry.webp", desc: "" },
+    { id: "dhal-curry", name: "Dhal Curry", category: "sides", price: 400, credit: {"by": "einalem", "license": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Dhal,_pakora_and_naan.jpg"}, img: "assets/menu/dhal-curry.webp", thumb: "assets/menu/thumbs/dhal-curry.webp", desc: "" },
+    { id: "potato-curry", name: "Potato Curry", category: "sides", price: 400, credit: {"by": "TabassumJawed", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Aloo_Gobi_Sabzi.jpg"}, img: "assets/menu/potato-curry.webp", thumb: "assets/menu/thumbs/potato-curry.webp", desc: "" },
+    { id: "devilled-chips", name: "Devilled Chips", category: "sides", price: 3600, credit: {"by": "Andy Li", "license": "CC0", "url": "https://commons.wikimedia.org/wiki/File:Salt_%26_chilli_fries_-_T_@_Hove_2024-06-17.jpg"}, img: "assets/menu/devilled-chips.webp", thumb: "assets/menu/thumbs/devilled-chips.webp", desc: "" },
+    { id: "sri-lankan-omelette", name: "Sri Lankan Omelette", category: "sides", price: 600, credit: {"by": "Gaurav Dhwaj Khadka", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Omelette_3.jpg"}, img: "assets/menu/sri-lankan-omelette.webp", thumb: "assets/menu/thumbs/sri-lankan-omelette.webp", desc: "" },
+    { id: "sides-chilli-paste", name: "Chilli Paste", category: "sides", price: 150, credit: {"by": "Windi Utari", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:SAMBAL_BAWANG.jpg"}, img: "assets/menu/chilli-paste.webp", thumb: "assets/menu/thumbs/chilli-paste.webp", desc: "" },
+    { id: "brinjal-moju", name: "Brinjal Moju", category: "sides", price: 600, credit: {"by": "Roderick Suñaz Sumalinog", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Fried_eggplants.jpg"}, img: "assets/menu/brinjal-moju.webp", thumb: "assets/menu/thumbs/brinjal-moju.webp", desc: "" },
     { id: "watalappan", name: "Watalappan", category: "desserts", price: 400, featured: true, tag: "Sweet Finale", img: "assets/menu/watalappan.webp", thumb: "assets/menu/thumbs/watalappan.webp", desc: "" },
     { id: "curd-honey", name: "Curd & Honey", category: "desserts", price: 300, img: "assets/menu/curd-honey.webp", thumb: "assets/menu/thumbs/curd-honey.webp", desc: "" },
-    { id: "fruit-salad", name: "Fruit Salad", category: "desserts", price: 400, img: "", thumb: "", desc: "" },
+    { id: "fruit-salad", name: "Fruit Salad", category: "desserts", price: 400, credit: {"by": "dnm", "license": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Fruktsallad_(Fruit_salad).jpg"}, img: "assets/menu/fruit-salad.webp", thumb: "assets/menu/thumbs/fruit-salad.webp", desc: "" },
     { id: "ice-cream", name: "Ice Cream", category: "desserts", price: 300, img: "assets/menu/ice-cream.webp", thumb: "assets/menu/thumbs/ice-cream.webp", desc: "" },
     { id: "fresh-pineapple-juice", name: "Fresh Pineapple Juice", category: "juice", price: 750, img: "assets/menu/fresh-pineapple-juice.webp", thumb: "assets/menu/thumbs/fresh-pineapple-juice.webp", desc: "" },
     { id: "fresh-avocado-juice", name: "Fresh Avocado Juice", category: "juice", price: 750, img: "assets/menu/fresh-avocado-juice.webp", thumb: "assets/menu/thumbs/fresh-avocado-juice.webp", desc: "" },
@@ -163,11 +163,11 @@
     { id: "passion-fruit-mojito", name: "Passion Fruit Mojito", category: "juice", price: 750, img: "assets/menu/passion-fruit-mojito.webp", thumb: "assets/menu/thumbs/passion-fruit-mojito.webp", desc: "" },
     { id: "strawberry-mojito", name: "Strawberry Mojito", category: "juice", price: 750, img: "assets/menu/strawberry-mojito.webp", thumb: "assets/menu/thumbs/strawberry-mojito.webp", desc: "" },
     { id: "ginger-passion", name: "Ginger Passion", category: "juice", price: 750, img: "assets/menu/ginger-passion.webp", thumb: "assets/menu/thumbs/ginger-passion.webp", desc: "" },
-    { id: "lime-juice", name: "Lime Juice", category: "juice", price: 750, img: "", thumb: "", desc: "" },
-    { id: "mojito", name: "Mojito", category: "juice", price: 850, img: "", thumb: "", desc: "" },
+    { id: "lime-juice", name: "Lime Juice", category: "juice", price: 750, credit: {"by": "Sunny windy soundy", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Mojito_Cocktail.jpg"}, img: "assets/menu/lime-juice.webp", thumb: "assets/menu/thumbs/lime-juice.webp", desc: "" },
+    { id: "mojito", name: "Mojito", category: "juice", price: 850, credit: {"by": "https://unsplash.com/@varshesh", "license": "CC0", "url": "https://commons.wikimedia.org/wiki/File:Cocktail_Mojito.jpg"}, img: "assets/menu/mojito.webp", thumb: "assets/menu/thumbs/mojito.webp", desc: "" },
     { id: "milk-coffee", name: "Milk Coffee", category: "hot-drinks", price: 450, img: "assets/menu/milk-coffee.webp", thumb: "assets/menu/thumbs/milk-coffee.webp", desc: "" },
     { id: "black-tea", name: "Black Tea", category: "hot-drinks", price: 50, img: "assets/menu/black-tea.webp", thumb: "assets/menu/thumbs/black-tea.webp", desc: "" },
-    { id: "green-tea", name: "Green Tea", category: "hot-drinks", price: 150, img: "", thumb: "", desc: "" },
+    { id: "green-tea", name: "Green Tea", category: "hot-drinks", price: 150, credit: {"by": "Douglas P Perkins", "license": "CC BY 3.0", "url": "https://commons.wikimedia.org/wiki/File:White_cup_with_green_tea_in_it.jpg"}, img: "assets/menu/green-tea.webp", thumb: "assets/menu/thumbs/green-tea.webp", desc: "" },
     { id: "pepsi-can-250-ml", name: "Pepsi Can (250 ml)", category: "soft-drinks", price: 150, img: "assets/menu/pepsi-can-250-ml.webp", thumb: "assets/menu/thumbs/pepsi-can-250-ml.webp", desc: "" },
     { id: "pepsi-bottle-345-ml", name: "Pepsi Bottle (345 ml)", category: "soft-drinks", price: 120, img: "assets/menu/pepsi-bottle-345-ml.webp", thumb: "assets/menu/thumbs/pepsi-bottle-345-ml.webp", desc: "" },
     { id: "mirinda-can-250-ml", name: "Mirinda Can (250 ml)", category: "soft-drinks", price: 150, img: "assets/menu/mirinda-can-250-ml.webp", thumb: "assets/menu/thumbs/mirinda-can-250-ml.webp", desc: "" },
@@ -175,9 +175,9 @@
     { id: "mineral-water-1-5-l", name: "Mineral Water (1.5 L)", category: "soft-drinks", price: 250, img: "assets/menu/mineral-water-1-5-l.webp", thumb: "assets/menu/thumbs/mineral-water-1-5-l.webp", desc: "" },
     { id: "ginger-beer", name: "Ginger Beer", category: "soft-drinks", price: 300, img: "assets/menu/ginger-beer.webp", thumb: "assets/menu/thumbs/ginger-beer.webp", desc: "" },
     { id: "7up-bottle-345-ml", name: "7UP Bottle (345 ml)", category: "soft-drinks", price: 120, img: "assets/menu/7up-bottle-345-ml.webp", thumb: "assets/menu/thumbs/7up-bottle-345-ml.webp", desc: "" },
-    { id: "ice-cubes", name: "Ice Cubes", category: "soft-drinks", price: 2500, img: "", thumb: "", desc: "" },
-    { id: "sprite-1-l", name: "Sprite (1 L)", category: "soft-drinks", price: 2500, img: "", thumb: "", desc: "" },
-    { id: "orange-juice", name: "Orange Juice", category: "soft-drinks", price: 3000, img: "", thumb: "", desc: "" },
+    { id: "ice-cubes", name: "Ice Cubes", category: "soft-drinks", price: 2500, credit: {"by": "dionhinchcliffe", "license": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Ice_buckets_and_sparkling_wine.jpg"}, img: "assets/menu/ice-cubes.webp", thumb: "assets/menu/thumbs/ice-cubes.webp", desc: "" },
+    { id: "sprite-1-l", name: "Sprite (1 L)", category: "soft-drinks", price: 2500, credit: {"by": "국립국어원", "license": "CC BY-SA 2.0 kr", "url": "https://commons.wikimedia.org/wiki/File:Cider_(lemon-lime_drink).jpg"}, img: "assets/menu/sprite-1-l.webp", thumb: "assets/menu/thumbs/sprite-1-l.webp", desc: "" },
+    { id: "orange-juice", name: "Orange Juice", category: "soft-drinks", price: 3000, credit: {"by": "Agency of the United States Department of Agriculture Edited Version by: Arad", "license": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:Orange_juice_1_edit1.jpg"}, img: "assets/menu/orange-juice.webp", thumb: "assets/menu/thumbs/orange-juice.webp", desc: "" },
   ];
 
   const ICONS = {
@@ -564,6 +564,20 @@
       spice.hidden = !o.spice;
     };
 
+    // Attribution for Creative Commons menu photos (shown under the dish details)
+    let creditEl = null;
+    const setCredit = (c) => {
+      if (!creditEl) {
+        creditEl = document.createElement('p');
+        creditEl.className = 'lightbox__credit';
+        desc.insertAdjacentElement('afterend', creditEl);
+      }
+      creditEl.hidden = !c;
+      creditEl.innerHTML = c
+        ? `Photo: <a href="${escapeHTML(c.url)}" target="_blank" rel="noopener">${escapeHTML(c.by)}</a>, ${escapeHTML(c.license)} (resized)`
+        : '';
+    };
+
     const renderPhoto = () => {
       const p = photos[index];
       setContent({ src: p.src, alt: p.alt, title: p.caption, eyebrow: `${index + 1} / ${photos.length}` });
@@ -618,6 +632,7 @@
           price: priceLabel(dish),
           desc: [dish.desc, portionsText(dish)].filter(Boolean).join(' '),
         });
+        setCredit(dish.credit);
         show();
       },
       openPhotos(list, start) {
@@ -625,6 +640,7 @@
         index = start;
         box.classList.add('lightbox--photo');
         box.classList.remove('lightbox--noimg');
+        setCredit(null);
         renderPhoto();
         show();
       },

@@ -1666,6 +1666,8 @@ h1, h2, h3, h4, p, figure, blockquote, dl, dd { margin: 0; }
 .lightbox--photo .lightbox__title { font-size: 1.2rem; font-style: italic; }
 .lightbox__price { font-size: 1.05rem; font-weight: 600; color: var(--gold); }
 .lightbox__desc { color: var(--muted); }
+.lightbox__credit { font-size: 0.72rem; color: var(--muted); opacity: 0.8; }
+.lightbox__credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .lightbox__close {
   position: absolute;
   top: 0.75rem;
