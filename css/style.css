@@ -1037,6 +1037,45 @@ h1, h2, h3, h4, p, figure, blockquote, dl, dd { margin: 0; }
 .section--paper .stat__num { color: var(--gold-ink); }
 .stat__label { font-size: var(--fs-small); color: var(--muted); }
 
+/* Team cards (Our Story) */
+.team {
+  display: grid;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+@media (min-width: 640px) { .team { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .team { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.team-card { display: grid; gap: 1rem; margin: 0; }
+.team-card__media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface-2);
+  cursor: zoom-in;
+}
+.team-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+  transition: transform 1.1s var(--ease);
+}
+.team-card:hover .team-card__media img { transform: scale(1.05); }
+.team-card figcaption { display: grid; gap: 0.25rem; text-align: center; }
+.team-card figcaption strong {
+  font-family: var(--ff-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--heading);
+}
+.team-card figcaption span { font-size: var(--fs-small); color: var(--muted); }
+
 /* Pillars / craft cards */
 .pillars {
   display: grid;
