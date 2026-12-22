@@ -78,10 +78,7 @@
     { id: "nasi-goreng", name: "Nasi Goreng", category: "fried-rice", price: 2000, img: "assets/menu/nasi-goreng.webp", thumb: "assets/menu/thumbs/nasi-goreng.webp", desc: "" },
     { id: "prawn-fried-rice", name: "Prawn Fried Rice", category: "fried-rice", price: 1300, img: "assets/menu/prawn-fried-rice.webp", thumb: "assets/menu/thumbs/prawn-fried-rice.webp", desc: "" },
     { id: "lamprais-chicken", name: "Lamprais Chicken", category: "fried-rice", price: 1500, featured: true, tag: "Banana-Leaf Parcel", img: "assets/menu/lamprais-chicken.webp", thumb: "assets/menu/thumbs/lamprais-chicken.webp", desc: "" },
-    { id: "rice-fish", name: "Rice & Fish", category: "fried-rice", price: 1200, img: "", thumb: "", desc: "" },
     { id: "lamprais", name: "Lamprais", category: "fried-rice", price: 1700, img: "", thumb: "", desc: "" },
-    { id: "lamprais-mutton", name: "Lamprais Mutton", category: "fried-rice", price: 2000, img: "", thumb: "", desc: "" },
-    { id: "rice-prawns", name: "Rice & Prawns", category: "fried-rice", price: 1500, img: "", thumb: "", desc: "" },
     { id: "chicken-noodles", name: "Chicken Noodles", category: "noodles", price: 1500, img: "assets/menu/chicken-noodles.webp", thumb: "assets/menu/thumbs/chicken-noodles.webp", desc: "" },
     { id: "beef-noodles", name: "Beef Noodles", category: "noodles", price: 1750, img: "assets/menu/beef-noodles.webp", thumb: "assets/menu/thumbs/beef-noodles.webp", desc: "" },
     { id: "mutton-noodles", name: "Mutton Noodles", category: "noodles", price: 2500, img: "assets/menu/mutton-noodles.webp", thumb: "assets/menu/thumbs/mutton-noodles.webp", desc: "" },
@@ -94,7 +91,6 @@
     { id: "coconut-rotti", name: "Coconut Rotti", category: "sl-specials", price: 140, img: "assets/menu/coconut-rotti.webp", thumb: "assets/menu/thumbs/coconut-rotti.webp", desc: "" },
     { id: "egg-hopper", name: "Egg Hopper", category: "sl-specials", price: 120, img: "assets/menu/egg-hopper.webp", thumb: "assets/menu/thumbs/egg-hopper.webp", desc: "" },
     { id: "plain-hopper", name: "Plain Hopper", category: "sl-specials", price: 50, img: "assets/menu/plain-hopper.webp", thumb: "assets/menu/thumbs/plain-hopper.webp", desc: "" },
-    { id: "pittu", name: "Pittu", category: "sl-specials", price: 250, img: "assets/menu/pittu.webp", thumb: "assets/menu/thumbs/pittu.webp", desc: "" },
     { id: "devilled-hopper", name: "Devilled Hopper", category: "sl-specials", price: 200, img: "assets/menu/devilled-hopper.webp", thumb: "assets/menu/thumbs/devilled-hopper.webp", desc: "" },
     { id: "cheese-hopper", name: "Cheese Hopper", category: "sl-specials", price: 200, img: "assets/menu/cheese-hopper.webp", thumb: "assets/menu/thumbs/cheese-hopper.webp", desc: "" },
     { id: "pineapple", name: "Pineapple", category: "sl-specials", price: 1500, img: "", thumb: "", desc: "" },
@@ -176,7 +172,6 @@
     { id: "ginger-beer", name: "Ginger Beer", category: "soft-drinks", price: 300, img: "assets/menu/ginger-beer.webp", thumb: "assets/menu/thumbs/ginger-beer.webp", desc: "" },
     { id: "7up-bottle-345-ml", name: "7UP Bottle (345 ml)", category: "soft-drinks", price: 120, img: "assets/menu/7up-bottle-345-ml.webp", thumb: "assets/menu/thumbs/7up-bottle-345-ml.webp", desc: "" },
     { id: "ice-cubes", name: "Ice Cubes", category: "soft-drinks", price: 2500, img: "", thumb: "", desc: "" },
-    { id: "sprite-1-l", name: "Sprite (1 L)", category: "soft-drinks", price: 2500, img: "", thumb: "", desc: "" },
     { id: "orange-juice", name: "Orange Juice", category: "soft-drinks", price: 3000, img: "", thumb: "", desc: "" },
   ];
 
